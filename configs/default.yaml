@@ -1,0 +1,45 @@
+# =============================================================================
+# VisionTrust AI: default experiment configuration (PROVISIONAL)
+# =============================================================================
+# Settings live here, not in Python code, so experiments can be changed and
+# reproduced without editing source files. No code reads this file yet.
+# Values marked "provisional" are placeholders to be decided with the
+# baseline experiments. They are NOT tuned or validated.
+# =============================================================================
+
+experiment:
+  name: baseline_cifar10_resnet18
+  seed: 42                    # Random seed, for reproducibility
+  deterministic: true         # Ask PyTorch for deterministic algorithms (may be slower)
+
+paths:
+  # Relative to the project root. Override per machine via .env if needed.
+  data_dir: datasets/raw
+  output_dir: results
+  plots_dir: plots
+
+data:
+  dataset: cifar10            # cifar10 | cifar100
+  corrupted_dataset: cifar10_c
+  validation_size: 5000       # provisional: held out from the 50k training images
+  num_workers: 2              # provisional: depends on the CPU / Windows behaviour
+  batch_size: 128             # provisional
+
+model:
+  architecture: resnet18      # resnet18 | mobilenet_v3_small | mobilenet_v3_large
+  num_classes: 10
+  pretrained: false           # provisional: train from scratch vs. ImageNet weights is undecided
+
+training:
+  epochs: 100                 # provisional
+  optimizer: sgd              # provisional
+  learning_rate: 0.1          # provisional
+  momentum: 0.9               # provisional
+  weight_decay: 5.0e-4        # provisional
+  lr_scheduler: cosine        # provisional
+
+evaluation:
+  ece_num_bins: 15            # provisional: number of confidence bins for ECE
+  corruption_severities: [1, 2, 3, 4, 5]
+
+device: auto                  # auto | cuda | cpu

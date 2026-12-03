@@ -1,0 +1,80 @@
+# ===================== Python bytecode & build =====================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ===================== Virtual environments =====================
+.venv/
+venv/
+env/
+ENV/
+.conda/
+
+# ===================== Environment variables & secrets =====================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# ===================== IDE / editor =====================
+# Shared VS Code settings can be committed later if useful; ignore the rest.
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===================== Jupyter =====================
+.ipynb_checkpoints/
+
+# ===================== Datasets (never commit data) =====================
+datasets/raw/*
+datasets/processed/*
+*.tar
+*.tar.gz
+*.zip
+*.npy
+*.npz
+
+# ===================== Model checkpoints & weights =====================
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+
+# ===================== Experiment outputs =====================
+# Keep each folder's README.md, ignore generated content.
+results/*
+!results/README.md
+plots/*
+!plots/README.md
+experiments/**/outputs/
+experiments/**/runs/
+
+# ===================== Logs & experiment trackers =====================
+logs/
+*.log
+runs/
+wandb/
+mlruns/
+lightning_logs/
+
+# ===================== Caches & tooling =====================
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/

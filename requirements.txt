@@ -1,0 +1,40 @@
+# =============================================================================
+# VisionTrust AI: Python dependencies (PRELIMINARY)
+# =============================================================================
+# Do NOT install yet. The environment has not been verified.
+#
+# PyTorch (torch, torchvision) is deliberately NOT listed here.
+# The right PyTorch build depends on your GPU, NVIDIA driver and CUDA version.
+# After checking them with `nvidia-smi`, install PyTorch with the command
+# that https://pytorch.org/get-started/locally/ generates for your setup,
+# then record the exact versions in docs/setup.md.
+#
+# Versions are not pinned yet because none have been tested together.
+# Once the environment works, pin them (e.g. `pip freeze`) for reproducibility.
+# =============================================================================
+
+# --- Numerical computing & data handling ---
+numpy
+pandas
+
+# --- Plotting ---
+matplotlib
+seaborn
+
+# --- Metrics (precision/recall/F1, AUROC, etc.) ---
+scikit-learn
+
+# --- Configuration files (YAML) ---
+PyYAML
+
+# --- Progress bars ---
+tqdm
+
+# --- Image loading ---
+Pillow
+
+# --- Notebooks ---
+jupyter
+
+# --- Testing ---
+pytest

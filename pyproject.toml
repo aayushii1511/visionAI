@@ -1,0 +1,28 @@
+# Minimal packaging configuration.
+#
+# What it does: tells pip that the importable package `visiontrust` lives in
+# `src/`. After the environment is set up, running `pip install -e .` lets
+# you write `import visiontrust` from any script, notebook or test. The `-e`
+# ("editable") flag means code edits take effect without reinstalling.
+#
+# Dependencies are kept in requirements.txt for now (simpler for beginners).
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "visiontrust"
+version = "0.1.0"
+description = "Compute-aware uncertainty estimation for reliable image classification under distribution shift (research prototype)."
+readme = "README.md"
+# Provisional: confirm once the installed Python version is verified.
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Lets tests import `visiontrust` even before `pip install -e .`
+pythonpath = ["src"]

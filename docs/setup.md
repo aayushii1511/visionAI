@@ -1,60 +1,79 @@
 # Setup Guide
 
-> **Status: PENDING.** Nothing has been checked or installed yet. Fill in the "Verified" column as each step is completed.
+Two environments are used:
+- **Local laptop (Windows, CPU only):** development, unit tests and smoke tests.
+- **Google Colab (GPU):** full training runs.
 
 ## 1. Environment Record
 
-| Item | Verified value | Date checked |
-|------|----------------|--------------|
-| Operating system | Windows 11 (reported) | |
-| Python version | 3.14.3 detected (check PyTorch supports it before creating the venv) | 2026-12-03 |
-| GPU model | *pending* | |
-| NVIDIA driver version | *pending* | |
-| CUDA version supported by driver | *pending* | |
-| PyTorch version | *pending* | |
-| torchvision version | *pending* | |
+### Local laptop (verified 2026-12-13)
 
-## 2. Planned Steps (do not run until reviewed)
+| Item | Verified value |
+|------|----------------|
+| Operating system | Windows 11 Home |
+| CPU / GPU | Intel Core i5-1155G7, Intel Iris Xe integrated graphics, **no NVIDIA GPU** (CUDA not available) |
+| RAM | 8 GB |
+| Project folder | `C:\visionAI` (not in OneDrive) |
+| Python (project venv `.venv`) | 3.12.10 |
+| PyTorch | 2.15.0+cpu |
+| torchvision | 0.29.2+cpu |
+| Other packages | numpy 2.5.5, PyYAML 6.0.4, Pillow 13.0.0, pytest 9.2.0, pandas 3.1.2, matplotlib 3.11.2, seaborn 0.13.2, scikit-learn 1.9.1, tqdm 4.70.1, jupyter 1.1.1 |
 
-### Step 1: Check Python
+Python 3.14 is also installed on the laptop, but the project uses **Python 3.12** (`.venv`). Always create or run the venv with 3.12.
+
+### Google Colab (to be recorded at the first full run)
+
+| Item | Value |
+|------|-------|
+| GPU model | *pending* |
+| Python / PyTorch / torchvision / CUDA versions | *pending*: copy them from the first lines of `train.log` and from `!nvidia-smi` |
+
+## 2. Local Installation (Windows PowerShell)
+
+### Step 1: Create the virtual environment with Python 3.12
 ```powershell
-python --version
-```
-Prints the installed Python version. If you get an error, Python isn't installed or isn't on your PATH.
-
-### Step 2: Check the GPU and driver
-```powershell
-nvidia-smi
-```
-Shows your NVIDIA GPU model, driver version, and the **highest CUDA version the driver supports** (top-right). This decides which PyTorch build to install.
-
-### Step 3: Create a virtual environment *(pending)*
-A virtual environment is a private folder of Python packages just for this project, so it can't clash with other projects.
-```powershell
-python -m venv .venv
+cd C:\visionAI
+py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
-The `.venv` folder is already in `.gitignore`.
+A virtual environment is a private folder of Python packages just for this project. The `.venv` folder is already in `.gitignore`. If `Activate.ps1` is blocked by the execution policy, call `.\.venv\Scripts\python.exe` directly instead of activating (all commands in this repository's docs do that).
 
-### Step 4: Install PyTorch *(pending)*
-Use the exact command generated at https://pytorch.org/get-started/locally/ for your OS, pip, and the CUDA version from Step 2. Record the versions in the table above.
+### Step 2: Install PyTorch (CPU build on this laptop)
+```powershell
+pip install torch torchvision
+```
+On Windows, pip installs the CPU build by default. A machine with an NVIDIA GPU needs the command generated at https://pytorch.org/get-started/locally/ instead.
 
-### Step 5: Install the other dependencies *(pending)*
+### Step 3: Install the other dependencies and the package
 ```powershell
 pip install -r requirements.txt
 pip install -e .
 ```
-The second command makes `import visiontrust` work everywhere (see `pyproject.toml`).
+`pip install -e .` makes `import visiontrust` work everywhere (see `pyproject.toml`). The `-e` (editable) flag means code edits take effect without reinstalling.
 
-### Step 6: Smoke test *(pending)*
+### Step 4: Check the installation
 ```powershell
-python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
-python -c "import visiontrust; print(visiontrust.__version__)"
-pytest
+.\.venv\Scripts\python.exe -c "import torch, torchvision; print(torch.__version__, torchvision.__version__, torch.cuda.is_available())"
+.\.venv\Scripts\python.exe -c "import visiontrust; print(visiontrust.__version__)"
+.\.venv\Scripts\python.exe -m pytest tests -q
 ```
+Expected output on the laptop:
+- `2.15.0+cpu 0.29.2+cpu False`
+- `0.1.0`
+- `66 passed`
 
-## 3. Known Considerations
+## 3. Google Colab
 
-- **OneDrive:** The project currently lives inside OneDrive. Large datasets (CIFAR-10-C is several GB) and virtual environments (thousands of small files) can sync slowly or get locked. Consider moving the project to a non-synced folder (e.g. `C:\dev\VisionTrust-AI`) before Step 3.
-- **Windows DataLoader:** On Windows, PyTorch `DataLoader` with `num_workers > 0` requires the training code to be inside an `if __name__ == "__main__":` block.
-- **PowerShell execution policy:** If `Activate.ps1` is blocked, you may need to allow local scripts for your user. Ask before changing system settings.
+PyTorch, torchvision, NumPy and PyYAML are preinstalled on Colab, so cloning the repository and running `pip install -e .` is enough. The exact commands (Drive mount, clone, training, resume) are in [experiments/baseline/README.md](../experiments/baseline/README.md).
+
+## 4. Data and Output Locations
+
+- **CIFAR-100** downloads automatically to `paths.data_dir` (default `datasets/raw`). See [datasets/README.md](../datasets/README.md).
+- **Run outputs** go to `paths.output_dir` (default `results`).
+- **Per-machine overrides** use the command-line options `--data-dir` and `--output-dir`. No environment variables are read.
+
+## 5. Known Considerations
+
+- **Windows DataLoader:** with `num_workers > 0`, worker processes re-import the script, so scripts must start inside `if __name__ == "__main__":` (all scripts in `experiments/` do). Starting the workers takes a few seconds per run on Windows.
+- **CPU speed:** a full CIFAR-100 epoch of ResNet-18 is far too slow on this laptop. Use the smoke-test options locally and train on Colab.
+- **Pinning versions:** `requirements.txt` is not pinned yet. Pin it (e.g. from `pip freeze`) once the Colab environment is also recorded.

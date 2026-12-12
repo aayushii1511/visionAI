@@ -2,10 +2,13 @@
 
 Small helpers that other modules share.
 
-## Planned contents (not implemented)
+## Implemented
 
-- **Seeding**: set random seeds for Python, NumPy and PyTorch in one call, for reproducibility.
-- **Config loading**: read the YAML files in `configs/`.
+- **Seeding** (`seed.py`): `set_seed(seed, deterministic)` seeds Python, NumPy and PyTorch, and optionally turns on deterministic PyTorch/cuDNN algorithms.
+- **Config loading** (`config.py`): `load_config(path)` reads a YAML file from `configs/`.
+- **Device selection** (`device.py`): `resolve_device("auto" | "cpu" | "cuda")`.
+
+## Planned (not implemented)
+
 - **Paths**: build file paths with `pathlib` relative to the project root, never hard-coded.
 - **Logging**: set up Python's `logging` module so library code logs messages instead of using `print`.
-- **Device selection**: choose GPU or CPU from the config (`device: auto`).

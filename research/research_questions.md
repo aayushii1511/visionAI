@@ -1,38 +1,42 @@
 # Research Questions
 
-> **Status:** Preliminary (v0.1). These questions will be refined after the literature review. Changes should be recorded in the revision history at the bottom.
+> **Status:** v0.2 (2026-12-13). The wording below was redrafted to match the confirmed project scope. It is still preliminary and may be refined after the literature review. Record changes in the revision history at the bottom.
+
+**Project:** *Evaluating Uncertainty-Based Cascaded Image Classification Under Corruption Shift.*
 
 ## 1. Research Motivation
 
-Modern deep image classifiers can be highly accurate on data that looks like their training set. Their reported confidence, however, does not always reflect how likely they are to be correct. This matters most under **distribution shift**, when deployment images differ from the training images because of noise, blur, weather, compression or other common corruptions. In these conditions accuracy usually falls. The open question is whether the model's *confidence* falls with it, giving a usable warning signal.
+Image classifiers are often deployed where compute is limited and mistakes are costly. A **cascade** uses a cheap model first and sends ("escalates") only the uncertain images to a stronger, more expensive model. It can also **abstain** on images where even a prediction is not trustworthy. The decision is made by a **gate** that reads the first model's confidence.
 
-Uncertainty estimation methods try to provide that signal. They range from essentially free (reading off the softmax probability) to expensive (training and running several models). Lightweight architectures are attractive when compute is limited, but it is unclear whether choosing a smaller model or a cheaper uncertainty method costs much in reliability.
+Gates are tuned on clean data. In deployment, images can be **corrupted** (noise, blur, weather, compression). Under such shift, accuracy usually falls, and confidence may not fall with it. A gate tuned on clean data may then accept too many wrong predictions, escalate too often, or abstain too often. This study measures how two common gating designs behave in that situation.
 
 ## 2. Research Problem
 
-> For image classifiers under common visual corruptions, how do accuracy, confidence, calibration and the ability to detect errors change, and how do these properties trade off against computational cost across uncertainty methods and model sizes?
+> When the confidence-based gates of a two-stage image classification cascade are tuned on clean data, how do their decisions (accept, escalate, abstain) and the resulting accuracy, calibration, selective risk, coverage and computational cost change under corruption shift? How does window-based gating compare with single-threshold gating?
+
+This is a replication-and-extension study (see `methodology.md` §0).
 
 ## 3. Research Questions
 
 ### RQ1: Effect of corruption on confidence and calibration
-*How does image corruption affect the predictive confidence and calibration of deep learning image classifiers?*
+*How does corruption shift (CIFAR-100-C, severities 1–5) affect the accuracy, confidence and calibration of a CIFAR-100 classifier?*
 
-- **Measured by:** accuracy, mean confidence, ECE and Brier score at each corruption type and severity level.
+- **Measured by:** accuracy, mean confidence, ECE and Brier score per corruption type and severity, before and after temperature scaling.
 
-### RQ2: Error detection under shift
-*Which uncertainty estimation techniques are most effective at identifying incorrect predictions under distribution shift?*
+### RQ2: Confidence as a gating signal
+*How well do confidence scores (MSP, temperature-scaled MSP) separate correct from incorrect predictions under corruption shift?*
 
-- **Measured by:** AUROC for separating correct from incorrect predictions, and risk–coverage curves, on clean and corrupted data.
+- **Measured by:** AUROC for correct vs. incorrect predictions and risk–coverage curves, on clean and corrupted data.
 
-### RQ3: Lightweight vs. larger models
-*How do lightweight models compare with larger models in terms of accuracy, uncertainty quality, and computational efficiency?*
+### RQ3: Window-based vs. single-threshold gating
+*How do window-based gating (accept / escalate / abstain) and single-threshold gating (accept / escalate) compare in selective risk, coverage, escalation rate and computational cost on clean and corrupted data?*
 
-- **Measured by:** RQ1/RQ2 metrics plus parameter count, inference latency and peak memory, compared across architectures.
+- **Measured by:** accuracy, coverage, selective risk, escalation rate, abstention rate, escalation aim (definition pending, see `methodology.md` §7) and expected cost per image, compared at matched coverage or matched cost.
 
-### RQ4: Cost vs. reliability trade-off
-*What trade-offs exist between computational cost and reliable uncertainty estimation?*
+### RQ4: Robustness of clean-tuned gates
+*Do gating thresholds chosen on clean calibration data remain suitable under corruption shift?*
 
-- **Measured by:** uncertainty quality (e.g. AUROC, ECE) plotted against inference cost (time, memory, number of forward passes).
+- **Measured by:** how coverage, escalation rate, abstention rate and selective risk drift with corruption severity when the thresholds are held fixed.
 
 ## 4. Hypotheses to Investigate
 
@@ -41,24 +45,25 @@ These are **testable expectations, not claims**. Any of them may turn out to be 
 | ID | Hypothesis | Related RQ |
 |----|------------|-----------|
 | H1 | As corruption severity increases, accuracy drops faster than mean confidence, so calibration error (ECE) increases. | RQ1 |
-| H2 | Temperature scaling fitted on clean validation data improves calibration on clean test data, but the improvement shrinks as corruption severity grows. | RQ1, RQ2 |
-| H3 | Methods that combine several predictions (MC Dropout, Deep Ensembles) detect errors better than MSP under corruption. | RQ2 |
-| H4 | The gain in uncertainty quality from multi-pass methods does not grow in proportion to their extra computational cost. | RQ4 |
-| H5 | The ranking of uncertainty methods is not the same for lightweight and larger architectures. | RQ3 |
+| H2 | Temperature scaling fitted on clean calibration data improves calibration on clean test data, but the improvement shrinks as corruption severity grows. | RQ1 |
+| H3 | The ability of MSP to separate correct from incorrect predictions (AUROC) decreases as corruption severity grows. | RQ2 |
+| H4 | With thresholds fixed on clean data, the selective risk of *accepted* predictions increases with corruption severity. | RQ4 |
+| H5 | At matched coverage, window-based gating gives lower selective risk than single-threshold gating, and the difference changes with corruption severity. | RQ3 |
 
 ## 5. Questions That Need the Literature Review
 
-Answer these **before** finalising the research questions or making any contribution claim:
+Answer these **before** finalising the research questions:
 
-1. **Closest prior work.** Which existing studies already benchmark uncertainty methods under corruption/dataset shift (including CIFAR-10-C)? What did they find, and what did they leave out?
-2. **Compute-awareness.** Has prior work explicitly measured uncertainty quality against *inference cost* (time, memory, forward passes), particularly for lightweight models such as MobileNetV3?
-3. **Architecture effects.** What is known about how architecture family and model size affect calibration?
-4. **Metric choice.** Which error-detection and selective-prediction metrics are standard (AUROC, AURC, etc.)? What are the known weaknesses of ECE (binning choices, bias)?
-5. **Method set.** Are there cheap uncertainty methods (e.g. single-pass or deterministic ones) that should be added to make the comparison fair and current?
-6. **Gap.** After all of the above, is there a specific, defensible gap that this project can fill, or should the project be framed as a replication or extension study?
+1. **Work being replicated.** Which paper(s) define the window-based gating and abstention rules? What exactly are their decision rules, metrics (including "escalation aim") and experimental settings?
+2. **Closest prior work.** Which studies already evaluate cascades, selective classification or uncertainty under corruption shift (e.g. on CIFAR-10-C/100-C)? What did they leave out?
+3. **Threshold selection.** How does prior work choose gating thresholds (target coverage, cost budget, risk level)?
+4. **Metric choice.** Which selective-prediction metrics are standard (selective risk, coverage, AURC)? What are the known weaknesses of ECE (binning choices, bias)?
+5. **Extension.** After all of the above, what specifically does this study add (new shift setting, new comparison, new cost analysis), so it can be described honestly as an extension?
 
 ## 6. Revision History
 
 | Date | Version | Change | Reason |
 |------|---------|--------|--------|
 | 2026-12-02 | 0.1 | Initial questions and hypotheses | Project initialisation |
+| 2026-12-13 | 0.2.1 | RQ4 and H2: thresholds and temperature are fitted on the calibration split (methodology v0.3) | Option D adopted |
+| 2026-12-13 | 0.2 | Redrafted RQ1–RQ4 and hypotheses for cascaded classification (single-threshold vs. window-based gating, abstention) on CIFAR-100 / CIFAR-100-C | Scope decisions of 2026-12-13 |

@@ -1,14 +1,16 @@
-"""VisionTrust AI: uncertainty estimation for reliable image classification.
+"""VisionTrust AI: evaluating uncertainty-based cascaded image classification under corruption shift.
 
 This is the top-level package. Reusable code is organised in subpackages:
 
-- ``models``: model definitions and builders
-- ``uncertainty``: uncertainty estimation methods
-- ``calibration``: post-hoc calibration methods
-- ``evaluation``: metrics for accuracy, calibration, error detection, efficiency
-- ``utils``: helpers (seeding, logging, configuration, paths)
+- ``data``: CIFAR-100 loaders (implemented)
+- ``models``: model builders, ResNet-18 with CIFAR stem (implemented)
+- ``training``: training loop, checkpoints, metrics CSV (implemented)
+- ``utils``: seeding, config loading, device selection (implemented)
+- ``uncertainty``: confidence / uncertainty scores (planned)
+- ``calibration``: post-hoc calibration, e.g. temperature scaling (planned)
+- ``evaluation``: metrics for calibration, selective prediction, cascades, cost (planned)
 
-Nothing is implemented yet. See the project README for the current status.
+See the project README for the current status.
 """
 
 __version__ = "0.1.0"

@@ -14,9 +14,9 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "visiontrust"
 version = "0.1.0"
-description = "Compute-aware uncertainty estimation for reliable image classification under distribution shift (research prototype)."
+description = "VisionTrust AI: evaluating uncertainty-based cascaded image classification under corruption shift (research prototype)."
 readme = "README.md"
-# Provisional: confirm once the installed Python version is verified.
+# Verified locally with Python 3.12.10. The code uses syntax that needs >= 3.10.
 requires-python = ">=3.10"
 
 [tool.setuptools.packages.find]

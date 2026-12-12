@@ -2,10 +2,13 @@
 
 Code that builds the neural networks used in experiments.
 
-## Planned contents (not implemented)
+## Implemented
 
-- A single builder function, e.g. `build_model(architecture, num_classes, ...)`, that returns a model chosen by the config.
-- **ResNet-18 adapted for CIFAR (provisional decision).** The torchvision ResNet-18 was designed for 224×224 ImageNet images. On 32×32 CIFAR images it is common to change the first layer (3×3 conv, no initial max-pool). Whichever version we choose must be documented and justified.
+- `build_model(architecture, num_classes, pretrained)`: returns the model named in the config's `model` section. Only `resnet18` is available so far.
+- `build_resnet18(num_classes=100, pretrained=False)` in `resnet.py`: torchvision's ResNet-18, randomly initialised, with a **CIFAR stem**: 3×3 stride-1 first conv and no initial max-pool (the ImageNet version uses a 7×7 stride-2 conv plus max-pool). It has 11,220,132 parameters for 100 classes and outputs raw logits. Pretrained ImageNet weights are rejected. The rationale is in the module docstring.
+
+## Planned (not implemented)
+
 - **MobileNetV3** (Small and/or Large) as the lightweight model(s).
 
 ## Notes

@@ -1,40 +1,34 @@
 # =============================================================================
-# VisionTrust AI: Python dependencies (PRELIMINARY)
+# VisionTrust AI: Python dependencies
 # =============================================================================
-# Do NOT install yet. The environment has not been verified.
+# PyTorch (torch, torchvision) is deliberately NOT listed here, because the
+# right build depends on the machine:
+#   - Local laptop (CPU only): `pip install torch torchvision`
+#   - NVIDIA GPU machine: use the command from https://pytorch.org/get-started/locally/
+#   - Google Colab: preinstalled, nothing to do
 #
-# PyTorch (torch, torchvision) is deliberately NOT listed here.
-# The right PyTorch build depends on your GPU, NVIDIA driver and CUDA version.
-# After checking them with `nvidia-smi`, install PyTorch with the command
-# that https://pytorch.org/get-started/locally/ generates for your setup,
-# then record the exact versions in docs/setup.md.
+# Install order (see docs/setup.md):
+#   pip install torch torchvision
+#   pip install -r requirements.txt
+#   pip install -e .
 #
-# Versions are not pinned yet because none have been tested together.
-# Once the environment works, pin them (e.g. `pip freeze`) for reproducibility.
+# Versions are NOT pinned yet. The versions verified on the local laptop are
+# recorded in docs/setup.md. Pin them (e.g. from `pip freeze`) once the Colab
+# environment has been recorded too.
 # =============================================================================
 
-# --- Numerical computing & data handling ---
+# --- Used by the implemented code and tests ---
 numpy
-pandas
+PyYAML          # reads configs/*.yaml
+Pillow          # image handling in torchvision transforms
+pytest          # unit tests
 
-# --- Plotting ---
+# --- Planned analysis (metrics, tables, plots) ---
+pandas
 matplotlib
 seaborn
+scikit-learn    # reference implementations, e.g. AUROC
 
-# --- Metrics (precision/recall/F1, AUROC, etc.) ---
-scikit-learn
-
-# --- Configuration files (YAML) ---
-PyYAML
-
-# --- Progress bars ---
+# --- Convenience ---
 tqdm
-
-# --- Image loading ---
-Pillow
-
-# --- Notebooks ---
 jupyter
-
-# --- Testing ---
-pytest

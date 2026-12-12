@@ -1,45 +1,63 @@
 # =============================================================================
-# VisionTrust AI: default experiment configuration (PROVISIONAL)
+# VisionTrust AI: default experiment configuration
 # =============================================================================
 # Settings live here, not in Python code, so experiments can be changed and
-# reproduced without editing source files. No code reads this file yet.
-# Values marked "provisional" are placeholders to be decided with the
-# baseline experiments. They are NOT tuned or validated.
+# reproduced without editing source files.
+#
+# Read by: experiments/baseline/train_resnet18.py and
+#          experiments/baseline/inspect_cifar100_data.py
+# A copy (plus any command-line overrides) is saved as config.yaml in every
+# run folder under paths.output_dir, and inside every checkpoint.
+#
+# The baseline recipe (experiment, data, model, training) was confirmed on
+# 2026-12-13; see research/methodology.md §3. It is a standard recipe and was
+# NOT tuned on this data. Values still marked "provisional" are undecided.
+# Changing any value in `experiment`, `data` (except num_workers), `model` or
+# `training` makes a different experiment: start a new run instead of
+# resuming an old one.
 # =============================================================================
 
 experiment:
-  name: baseline_cifar10_resnet18
-  seed: 42                    # Random seed, for reproducibility
-  deterministic: true         # Ask PyTorch for deterministic algorithms (may be slower)
+  name: baseline_cifar100_resnet18   # also the run folder name: <name>_seed<seed>
+  seed: 42                    # Random seed: train/val split, weight init, shuffle order
+  deterministic: true         # Ask PyTorch for deterministic algorithms (may be slower on GPU)
 
 paths:
-  # Relative to the project root. Override per machine via .env if needed.
-  data_dir: datasets/raw
-  output_dir: results
-  plots_dir: plots
+  # Relative to the folder you run scripts from (the project root).
+  # Override per machine on the command line: --data-dir, --output-dir.
+  data_dir: datasets/raw      # CIFAR-100 is downloaded to <data_dir>/cifar-100-python/
+  output_dir: results         # one subfolder per run: config, metrics.csv, checkpoints
+  plots_dir: plots            # not used yet
 
 data:
-  dataset: cifar10            # cifar10 | cifar100
-  corrupted_dataset: cifar10_c
-  validation_size: 5000       # provisional: held out from the 50k training images
-  num_workers: 2              # provisional: depends on the CPU / Windows behaviour
-  batch_size: 128             # provisional
+  dataset: cifar100           # only cifar100 is implemented
+  corrupted_dataset: cifar100_c   # not implemented yet (corruption evaluation)
+  # Split of the 50k official training images (methodology §4):
+  #   step 1: 45k pool / 5k validation      (seed: experiment.seed) -> checkpoint selection
+  #   step 2: 40k train / 5k calibration    (seed: calibration_seed) -> temperature scaling, gate thresholds
+  # Changing any of these changes the split (and its fingerprints): never change them for an existing run.
+  validation_size: 5000
+  calibration_size: 5000
+  calibration_seed: 2026      # fixed constant chosen on 2026-12-13; independent of experiment.seed
+  num_workers: 2             # DataLoader worker processes; works on Windows and Colab. 0 = no workers
+  batch_size: 128
 
 model:
-  architecture: resnet18      # resnet18 | mobilenet_v3_small | mobilenet_v3_large
-  num_classes: 10
-  pretrained: false           # provisional: train from scratch vs. ImageNet weights is undecided
+  architecture: resnet18      # only resnet18 (CIFAR stem: 3x3 conv, no max-pool) is implemented
+  num_classes: 100
+  pretrained: false           # trained from scratch; true is rejected by build_resnet18
 
 training:
-  epochs: 100                 # provisional
-  optimizer: sgd              # provisional
-  learning_rate: 0.1          # provisional
-  momentum: 0.9               # provisional
-  weight_decay: 5.0e-4        # provisional
-  lr_scheduler: cosine        # provisional
+  epochs: 100
+  optimizer: sgd              # only sgd is implemented
+  learning_rate: 0.1
+  momentum: 0.9
+  weight_decay: 5.0e-4
+  lr_scheduler: cosine        # only cosine (per-epoch, no warm-up) is implemented
 
 evaluation:
+  # Not used yet (evaluation is not implemented).
   ece_num_bins: 15            # provisional: number of confidence bins for ECE
   corruption_severities: [1, 2, 3, 4, 5]
 
-device: auto                  # auto | cuda | cpu
+device: auto                  # auto (CUDA if available, else CPU) | cuda | cpu

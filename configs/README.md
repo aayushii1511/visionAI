@@ -11,10 +11,10 @@ YAML configuration files for experiments.
 
 | File | Purpose |
 |------|---------|
-| `default.yaml` | Baseline settings. **All values are provisional** until the baseline experiment is run. |
+| `default.yaml` | Baseline settings for ResNet-18 on CIFAR-100. The baseline recipe was confirmed on 2026-12-13 (see `research/methodology.md` §3). Read by the scripts in `experiments/baseline/`. |
 
-## Conventions (planned)
+## Conventions
 
-- Create one YAML file per experiment variant (e.g. `mobilenetv3_cifar10.yaml`) and override only what changes.
-- Copy the config used for each run into that run's output folder, so results always carry their settings.
+- Each training run automatically saves the config it used (including command-line overrides) as `config.yaml` in its run folder, so results always carry their settings. *(implemented)*
+- For a new experiment variant (e.g. the second-stage model), create a new YAML file instead of editing `default.yaml`. *(planned)*
 - Never put secrets in config files.

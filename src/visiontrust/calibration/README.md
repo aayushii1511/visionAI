@@ -4,7 +4,7 @@ Methods that adjust predicted probabilities so that **confidence matches accurac
 
 ## Planned methods (not implemented)
 
-- **Temperature Scaling**: divide the logits by a single learned number *T* before softmax. *T* is fitted on a **held-out validation set**, never on the test set.
+- **Temperature Scaling**: divide the logits by a single learned number *T* before softmax. *T* is fitted on the held-out **calibration split** (5,000 CIFAR-100 training images, fingerprint `422688e1127aead3`; see `research/methodology.md` §4). It is never fitted on the validation split (used for checkpoint selection) or the test set.
 
 ## Note
 

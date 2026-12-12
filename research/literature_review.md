@@ -20,12 +20,14 @@ These are widely cited works in this area, listed **only as reading leads**. The
 | 2 | On Calibration of Modern Neural Networks | Guo, Pleiss, Sun & Weinberger | 2017, ICML | Calibration / temperature scaling | ☐ |
 | 3 | Dropout as a Bayesian Approximation: Representing Model Uncertainty in Deep Learning | Gal & Ghahramani | 2016, ICML | MC Dropout | ☐ |
 | 4 | Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles | Lakshminarayanan, Pritzel & Blundell | 2017, NeurIPS | Deep Ensembles | ☐ |
-| 5 | Benchmarking Neural Network Robustness to Common Corruptions and Perturbations | Hendrycks & Dietterich | 2019, ICLR | CIFAR-10-C / corruptions | ☐ |
+| 5 | Benchmarking Neural Network Robustness to Common Corruptions and Perturbations | Hendrycks & Dietterich | 2019, ICLR | CIFAR-10-C / CIFAR-100-C / corruptions | ☐ |
 | 6 | Can You Trust Your Model's Uncertainty? Evaluating Predictive Uncertainty Under Dataset Shift | Ovadia et al. | 2019, NeurIPS | **Likely closest related work** | ☐ |
 | 7 | Selective Classification for Deep Neural Networks | Geifman & El-Yaniv | 2017, NeurIPS | Risk–coverage | ☐ |
 | 8 | Revisiting the Calibration of Modern Neural Networks | Minderer et al. | 2021, NeurIPS | Architecture vs. calibration | ☐ |
 | 9 | Obtaining Well Calibrated Probabilities Using Bayesian Binning | Naeini, Cooper & Hauskrecht | 2015, AAAI | Origin of ECE | ☐ |
 
+> ⚠️ **Missing: the work being replicated.** The project is a replication-and-extension study of uncertainty-based cascades with window-based gating and abstention (see `methodology.md` §0). The paper(s) that define these rules have **not been identified yet**. Find them, read them and add them here first. They decide the exact gating rules and the definition of "escalation aim". No entry is added from memory.
+>
 > ⚠️ **Read #6 early.** It appears to study uncertainty methods under dataset shift, including corrupted image benchmarks, which overlaps heavily with RQ1–RQ2. How much it overlaps decides where VisionTrust AI can make a distinct contribution.
 
 ---
@@ -98,12 +100,12 @@ For each of the 2–5 closest papers, write a short comparison:
 
 | Aspect | Closest paper A | Closest paper B | VisionTrust AI (planned) |
 |--------|-----------------|-----------------|--------------------------|
-| Datasets | | | CIFAR-10, CIFAR-100, CIFAR-10-C |
-| Architectures | | | ResNet-18, MobileNetV3 (provisional) |
-| Uncertainty methods | | | MSP, TS, MC Dropout, Deep Ensembles |
-| Error-detection metrics | | | AUROC, risk–coverage |
-| Compute cost measured? | | | Yes: latency, memory |
-| Lightweight models focus? | | | Yes |
+| Datasets | | | CIFAR-100, CIFAR-100-C |
+| Architectures | | | ResNet-18 (CIFAR stem) first stage; second stage to be decided |
+| Confidence scores | | | MSP, temperature-scaled MSP (MC Dropout / ensembles optional) |
+| Gating rules | | | Single-threshold vs. window-based (accept / escalate / abstain) |
+| Metrics | | | Accuracy, ECE, Brier, coverage, selective risk, escalation rate, AUROC |
+| Compute cost measured? | | | Yes: latency, expected cascade cost |
 
 ## 8. Research Gaps
 

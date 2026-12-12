@@ -16,7 +16,7 @@ Non-experiment entries (decisions, setup, reading) can use `NOTE-<number>`.
 - **Experiment ID:**
 - **Objective:** What question is this run trying to answer?
 - **Configuration:** Config file path + any overrides (seed, epochs, lr, ...). Git commit hash if available.
-- **Dataset and model:** e.g. CIFAR-10 (train 45k / val 5k), ResNet-18 (CIFAR variant), from scratch
+- **Dataset and model:** e.g. CIFAR-100 (train 40k / val 5k `54dfa5a1851a7a2a` / calib 5k `422688e1127aead3`), ResNet-18 (CIFAR stem), from scratch
 - **Environment:** GPU, PyTorch version (only if it differs from the last entry)
 - **Results:** Key numbers + path to the results folder. Only numbers produced by code.
 - **Observations:** What you noticed; anything surprising.
@@ -27,6 +27,38 @@ Non-experiment entries (decisions, setup, reading) can use `NOTE-<number>`.
 ---
 
 ## Entries
+
+### NOTE-003: Methodology decision: separate calibration split (Option D)
+
+- **Date:** 2026-12-13
+- **Experiment ID:** NOTE-003
+- **Objective:** Give every data split exactly one purpose, so that temperature scaling and gate thresholds are not fitted on the data used for checkpoint selection.
+- **Timing:** decided **before any full training run and before any training results were observed**. The only runs so far are CPU smoke tests (synthetic data, and 2–5 real batches), which are not results.
+- **Decision:** methodology §4.2 option D. The 50,000 CIFAR-100 training images are split into:
+  - **train 40,000** (fingerprint `78ce313d80205269`): gradient-based training
+  - **validation 5,000** (`54dfa5a1851a7a2a`, **unchanged** indices from NOTE-002): best-checkpoint selection
+  - **calibration 5,000** (`422688e1127aead3`): temperature scaling and gate-threshold selection
+
+  The official test set (10,000) is for final reporting only.
+- **Configuration:** `configs/default.yaml` gains `data.calibration_size: 5000` and `data.calibration_seed: 2026` (fixed constant, independent of `experiment.seed`). Calibration indices are drawn from the 45,000-image pool left after the unchanged validation split. No model or training hyperparameter was changed.
+- **Dataset and model:** CIFAR-100; ResNet-18 (CIFAR stem), from scratch, unchanged.
+- **Results:** None.
+- **Observations:** 313 instead of 352 batches per epoch (batch 128). Unit tests verify sizes, disjointness, full coverage, determinism, the unchanged validation indices, both fingerprints, and that the training script never iterates the calibration or test loaders.
+- **Problems:** The validation split is still seeded by `experiment.seed`, so future multi-seed runs would get different splits unless the split seed is separated first (methodology §4.2, open point). Earlier smoke-test run folders cannot be resumed (their configs lack the new keys); they are kept, not deleted.
+- **Next steps:** Commit and push; first full training run on Colab (`E01-baseline-resnet18-seed42`), checking both fingerprints in the log.
+
+### NOTE-002: Scope decisions and baseline pipeline ready
+
+- **Date:** 2026-12-13
+- **Experiment ID:** NOTE-002
+- **Objective:** Record the confirmed research scope and the state of the implementation before the first full training run.
+- **Configuration:** `configs/default.yaml`: 100 epochs, batch 128, SGD (lr 0.1, momentum 0.9, weight decay 5e-4), cosine schedule, seed 42, deterministic on.
+- **Dataset and model:** CIFAR-100 (45k train / 5k val, split fingerprint `54dfa5a1851a7a2a`; 10k test for reporting only); CIFAR-100-C for corruption evaluation (not downloaded yet). ResNet-18 with CIFAR stem (3×3 conv, stride 1, no max-pool), from scratch, 11,220,132 parameters.
+- **Environment:** Windows 11 laptop, CPU only: Python 3.12.10, torch 2.15.0+cpu, torchvision 0.29.2+cpu.
+- **Results:** No experiments run. CIFAR-100 downloaded via torchvision from the official source and verified (md5 `eb9058c3a382ffc7106e4002c42a8d85`). 51 unit tests pass; CPU smoke tests (synthetic data, and 5 real batches) are not results.
+- **Observations:** Scope confirmed: replication-and-extension study of uncertainty-based cascades (single-threshold vs. window-based gating, accept / escalate / abstain) under corruption shift. Methodology v0.2, experiment plan and research questions v0.2 updated.
+- **Problems:** The work being replicated is not yet identified; the second-stage model is not decided; "escalation aim" is not defined; the validation set may be reused for checkpoint selection, temperature scaling and thresholds (methodology §4.1–4.2, decision pending).
+- **Next steps:** Decide methodology §4.2 before the full run; commit and push; first full training run on Colab (`E01-baseline-resnet18-seed42`).
 
 ### NOTE-001: Project initialisation
 

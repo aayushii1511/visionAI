@@ -29,6 +29,19 @@ Non-experiment entries (decisions, setup, reading) can use `NOTE-<number>`.
 
 ## Entries
 
+### E02-temperature-scaling-resnet18-seed42: Temperature scaling of the E01 model
+
+- **Date:** 2026-12-23
+- **Experiment ID:** E02-temperature-scaling-resnet18-seed42
+- **Objective:** Fit one temperature T for the E01 model on the calibration split.
+- **Configuration:** `experiments/uncertainty/fit_temperature.py`, git commit `5c01345`, seed 42. L-BFGS on log(T), start T=1, max_iter=100, float64; objective: mean negative log-likelihood. Checkpoint epoch 90, SHA-256 `0e066ef673b2eeeee05dcaf556bf6442fe8636da6912a6d29174a9b60dd4e738`.
+- **Dataset and model:** CIFAR-100 calibration split, 5000 images (`422688e1127aead3`); E01 ResNet-18. Test set not used.
+- **Environment:** Tesla T4, PyTorch 2.14.1+cu130, Python 3.13.18.
+- **Results:** T = 1.1455. Calibration split: NLL 0.9609 -> 0.9458; mean MSP 81.42% -> 77.75%; accuracy 75.58%. Files: `MyDrive/visiontrust/results/E02_temperature_resnet18_seed42/`.
+- **Observations:** The model was mildly overconfident on average. These are fitting-split diagnostics, not evaluation results. Before fitting, the loaded checkpoint reproduced E01 validation accuracy (3780/5000).
+- **Problems:** None during the run.
+- **Next steps:** Implement and test ECE, Brier score, AUROC and risk-coverage metrics.
+
 ### E01-baseline-resnet18-seed42: First full CIFAR-100 baseline training
 
 - **Date:** 2026-12-23

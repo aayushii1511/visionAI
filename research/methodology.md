@@ -1,6 +1,6 @@
 # Methodology
 
-> **Status:** v0.7 (2026-12-23). The scope decisions recorded on 2026-12-13 are marked **✅ Confirmed**. Items still open are marked **[PROVISIONAL]** (a working choice that may change) or **[TO DECIDE]** (no choice made yet). Record every change in the revision history at the bottom.
+> **Status:** v0.8 (2026-12-23). The scope decisions recorded on 2026-12-13 are marked **✅ Confirmed**. Items still open are marked **[PROVISIONAL]** (a working choice that may change) or **[TO DECIDE]** (no choice made yet). Record every change in the revision history at the bottom.
 
 **Project:** *Evaluating Uncertainty-Based Cascaded Image Classification Under Corruption Shift.*
 
@@ -10,7 +10,7 @@
 
 This is a **replication-and-extension empirical study**. It does **not** claim that window-based cascades, single-threshold gating or abstention are new algorithms. The contribution is a careful, reproducible evaluation of how these decision rules behave under corruption shift.
 
-- **Work being replicated:** **[TO DECIDE]**. The paper(s) that define the window-based gating and abstention rules must be identified, read and cited in `literature_review.md` before the gating rules in §6 are finalised. No citation is given here until then.
+- **Work being replicated:** Xia & Bouganis, *Window-Based Early-Exit Cascades for Uncertainty Estimation* (ICCV 2023): window-based gating in a cascade of ensemble members (§6). The entry in `literature_review.md` is still to be written.
 - **Framework:** PyTorch / torchvision ✅ Confirmed.
 
 ## 1. Datasets ✅ Confirmed
@@ -118,26 +118,27 @@ These scores are the gating signal of the first-stage model.
 
 ## 6. Cascade Gating
 
-Every test image first goes through the first-stage model, which produces a prediction and a confidence score *s*. A **gate** then decides what happens next:
+✅ **Fixed 2026-12-23**, before any test-set or corruption results. Implemented in `src/visiontrust/cascade/gating.py`.
 
-- **Accept:** keep the first-stage prediction.
-- **Escalate:** send the image to the second-stage model and use its prediction.
-- **Abstain:** give no prediction (the image is "rejected", e.g. sent to a human).
+**Stages.** Stage 1 is the seed-42 ResNet-18. Stage 2 adds the seed-43 ResNet-18 and averages the two softmax outputs. The score *s* at either stage is the maximum probability (MSP, no temperature scaling in the primary analysis, as in Xia & Bouganis). Temperature-scaled MSP is a secondary analysis.
 
-| Rule | Thresholds | Decisions |
-|------|-----------|-----------|
-| **Single-threshold gating** | one threshold τ | *s* ≥ τ → accept; *s* < τ → escalate |
-| **Window-based gating** | two thresholds τ_low < τ_high | *s* ≥ τ_high → accept; τ_low ≤ *s* < τ_high → escalate; *s* < τ_low → abstain |
+**Decision, identical for both gates:**
+1. Escalate if the stage-1 score satisfies low ≤ *s* < high.
+2. Accept if the final score (stage 2 if escalated, else stage 1) is ≥ τ; otherwise **abstain**.
 
-**[PROVISIONAL]:** these rules are the working definitions. They must be matched to the exact rules of the replicated work (§0). These details are also **[TO DECIDE]**:
-- whether the second stage may abstain as well;
-- whether single-threshold gating gets an abstain variant (accept/abstain only, i.e. plain selective classification) as an extra reference;
-- the criterion for choosing thresholds, e.g. a target coverage, a target escalation budget or a target selective risk.
+| Gate | low, high |
+|------|-----------|
+| Single-threshold | low = 0; high = score below which 20% of calibration images fall |
+| Window-based | scores at the 10th and 30th percentiles, i.e. ±10% of images around the stage-1 boundary for 80% coverage |
 
-**Protocol rules:**
-1. Thresholds are chosen on the **clean calibration split only**, by a criterion fixed in advance.
-2. They are then **frozen** and applied unchanged to the clean test set and to every CIFAR-100-C corruption and severity. Re-tuning thresholds on shifted data is not allowed; the point is to see how fixed gates behave under unseen shift.
-3. Gating is evaluated **offline from saved logits** of both stages (see `docs/architecture.md`). Cost is computed from measured per-model costs and the observed decision rates.
+**Protocol:**
+- All thresholds are chosen on the **calibration split** for **80% coverage** and **20% escalation**, then frozen for the clean test set and every CIFAR-100-C condition.
+- References: stage 1 alone (0% escalation) and the full two-model ensemble (100% escalation).
+- Cost is the number of models run per image: 1 + escalation rate (equal-cost stages). This is theoretical compute, not measured latency.
+- Gates are evaluated offline from saved logits.
+- **[TO DECIDE]:** also report the reverse model order (seed 43 first) and average the two, as the paper does; other coverage and escalation levels as a sensitivity check.
+
+**Change from v0.1–0.3:** single-threshold gating can now abstain too, so the two gates can be compared at matched coverage.
 
 ## 7. Evaluation Metrics
 
@@ -204,3 +205,4 @@ All metrics are reported for the clean test set ("severity 0") and for each CIFA
 | 2026-12-23 | 0.5 | Brier score convention fixed (§7). |
 | 2026-12-23 | 0.6 | AUROC and AURC conventions fixed (§7). |
 | 2026-12-23 | 0.7 | Second stage decided (ResNet-18, seed 43); split seed separated from training seed. |
+| 2026-12-23 | 0.8 | Gating rules fixed (§6): both gates may abstain; 80% coverage, 20% escalation. |

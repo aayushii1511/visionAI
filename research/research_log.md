@@ -29,6 +29,17 @@ Non-experiment entries (decisions, setup, reading) can use `NOTE-<number>`.
 
 ## Entries
 
+### NOTE-005: Gating rules fixed
+
+- **Date:** 2026-12-23
+- **Experiment ID:** NOTE-005
+- **Objective:** Fix the two gating rules before any test-set or corruption results.
+- **Decision:** Both gates escalate then accept or abstain (methodology section 6); they differ only in which images are escalated. 80% coverage and 20% escalation, chosen on the calibration split.
+- **Results:** None.
+- **Observations:** Previously only the window gate could abstain, so the planned matched-coverage comparison was impossible.
+- **Problems:** `literature_review.md` is still empty.
+- **Next steps:** Save both models' logits, fit the gates on the calibration split.
+
 ### E03-baseline-resnet18-seed43: Second cascade member
 
 - **Date:** 2026-12-23

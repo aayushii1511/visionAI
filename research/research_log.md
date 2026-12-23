@@ -19,6 +19,7 @@ Non-experiment entries (decisions, setup, reading) can use `NOTE-<number>`.
 - **Dataset and model:** e.g. CIFAR-100 (train 40k / val 5k `54dfa5a1851a7a2a` / calib 5k `422688e1127aead3`), ResNet-18 (CIFAR stem), from scratch
 - **Environment:** GPU, PyTorch version (only if it differs from the last entry)
 - **Results:** Key numbers + path to the results folder. Only numbers produced by code.
+- **Checkpoint integrity:** SHA-256 of `best.pt`: `0e066ef673b2eeeee05dcaf556bf6442fe8636da6912a6d29174a9b60dd4e738`. Verified identical backup: `MyDrive/visiontrust/frozen/E01/best.pt`.
 - **Observations:** What you noticed; anything surprising.
 - **Problems:** Bugs, crashes, doubts about correctness.
 - **Next steps:** What to do next, and why.
@@ -27,6 +28,20 @@ Non-experiment entries (decisions, setup, reading) can use `NOTE-<number>`.
 ---
 
 ## Entries
+
+### E01-baseline-resnet18-seed42: First full CIFAR-100 baseline training
+
+- **Date:** 2026-12-23
+- **Experiment ID:** E01-baseline-resnet18-seed42
+- **Objective:** Train the baseline CIFAR-100 ResNet-18 to establish a reference model for subsequent calibration and uncertainty-based cascade experiments.
+- **Configuration:** `configs/default.yaml`; 100 epochs, batch size 128, SGD (lr 0.1, momentum 0.9, weight decay 5e-4), cosine scheduler, seed 42, deterministic enabled. Git commit `6e0d8b6`. No training overrides.
+- **Dataset and model:** CIFAR-100 (train 40k / validation 5k, fingerprint `54dfa5a1851a7a2a` / calibration 5k, fingerprint `422688e1127aead3` / official test 10k). ResNet-18 with CIFAR stem, trained from scratch, 11,220,132 parameters.
+- **Environment:** Google Colab, NVIDIA Tesla T4, PyTorch 2.14.1+cu130, Python 3.13.18.
+- **Results:** 100 epochs completed. Best validation accuracy **75.60% at epoch 90**. Best checkpoint: `checkpoints/best.pt`; final checkpoint: `checkpoints/last.pt`. Both approximately 85.71 MB. Metrics: `metrics.csv`. Run directory: `MyDrive/visiontrust/results/baseline_cifar100_resnet18_seed42/`.
+- **Observations:** Training accuracy reached 99.97% at epoch 90 while validation accuracy was 75.60%, indicating a substantial train-validation generalisation gap. At epoch 100, training accuracy was 99.97% and validation accuracy was 75.46%. The calibration and test loaders were held out from training. Checkpoint metadata confirms best epoch 90, best validation accuracy 0.756, and seed 42.
+- **Problems:** Google Drive was unmounted during a later verification attempt; remounting restored access. No training failure or data-split mismatch was observed.
+- **Next steps:** Preserve this checkpoint. Inspect the calibration and evaluation implementation before proceeding with temperature scaling, confidence calibration, and gate-threshold selection. Do not use the official test set for calibration or threshold tuning.
+
 
 ### NOTE-003: Methodology decision: separate calibration split (Option D)
 

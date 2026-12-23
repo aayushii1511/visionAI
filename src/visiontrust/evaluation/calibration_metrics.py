@@ -73,3 +73,32 @@ def expected_calibration_error(confidence: torch.Tensor, correct: torch.Tensor, 
         for b in calibration_bins(confidence, correct, num_bins)
         if b.count
     )
+
+
+def brier_score(probabilities: torch.Tensor, labels: torch.Tensor) -> float:
+    """Multiclass Brier score (Brier, 1950). Lower is better.
+
+    For each image: sum over ALL classes of (probability - target)^2, where the
+    target is 1 for the true class and 0 elsewhere; then average over images.
+    With this convention the range is 0 (certain and right) to 2 (certain and
+    wrong). It is not divided by the number of classes.
+
+    Args:
+        probabilities: Shape ``(N, classes)``; each row sums to 1.
+        labels: True class indices, shape ``(N,)``.
+
+    Raises:
+        ValueError: If shapes, probabilities or labels are invalid.
+    """
+    if probabilities.ndim != 2 or labels.ndim != 1 or len(labels) == 0 or len(probabilities) != len(labels):
+        raise ValueError("Expected probabilities (N, classes) and labels (N,), with N > 0.")
+    probabilities, labels = probabilities.double().cpu(), labels.long().cpu()
+    sums = probabilities.sum(dim=1)
+    if not ((probabilities >= 0).all() and torch.allclose(sums, torch.ones_like(sums), atol=1e-5)):
+        raise ValueError("Each row must be non-negative and sum to 1 (did you pass logits?).")
+    if not ((labels >= 0) & (labels < probabilities.shape[1])).all():
+        raise ValueError("labels are out of range.")
+
+    target = torch.zeros_like(probabilities)
+    target[torch.arange(len(labels)), labels] = 1.0
+    return ((probabilities - target) ** 2).sum(dim=1).mean().item()

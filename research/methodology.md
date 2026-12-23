@@ -1,6 +1,6 @@
 # Methodology
 
-> **Status:** v0.4 (2026-12-23). The scope decisions recorded on 2026-12-13 are marked **✅ Confirmed**. Items still open are marked **[PROVISIONAL]** (a working choice that may change) or **[TO DECIDE]** (no choice made yet). Record every change in the revision history at the bottom.
+> **Status:** v0.5 (2026-12-23). The scope decisions recorded on 2026-12-13 are marked **✅ Confirmed**. Items still open are marked **[PROVISIONAL]** (a working choice that may change) or **[TO DECIDE]** (no choice made yet). Record every change in the revision history at the bottom.
 
 **Project:** *Evaluating Uncertainty-Based Cascaded Image Classification Under Corruption Shift.*
 
@@ -149,7 +149,7 @@ All metrics are reported for the clean test set ("severity 0") and for each CIFA
 | | Macro precision / recall / F1 | **[PROVISIONAL]** supporting metrics |
 | Confidence | Mean confidence | Average MSP |
 | Calibration | ECE | Top-label confidence (MSP), 15 equal-width bins (`evaluation.ece_num_bins`), each bin (lower, upper], empty bins skipped, bins weighted by their share of images. ✅ Fixed 2026-12-23, before any test-set results. Other bin counts may be reported as a sensitivity check only. |
-| | Brier score | Proper scoring rule, no binning |
+| | Brier score | Proper scoring rule, no binning. Per image, squared error summed over all 100 classes, then averaged over images (range 0 to 2). ✅ Fixed 2026-12-23. |
 | | Reliability diagrams | Visual check |
 | Selective prediction | Coverage | Fraction of images that receive a prediction (not abstained) |
 | | Selective risk | Error rate among the images that receive a prediction |
@@ -201,3 +201,4 @@ All metrics are reported for the clean test set ("severity 0") and for each CIFA
 | 2026-12-13 | 0.2 | Confirmed scope: cascaded classification under corruption shift; CIFAR-100 / CIFAR-100-C; ResNet-18 CIFAR stem from scratch; baseline recipe. Added cascade gating (§6), selective-prediction/cascade metrics (§7), data-split usage and the validation-reuse limitation (§4). |
 | 2026-12-13 | 0.3 | Option D adopted before any training results: 40k train / 5k validation (unchanged indices) / 5k calibration (seed 2026). Temperature and gate thresholds are now fitted on the calibration split (§4, §5, §6). |
 | 2026-12-23 | 0.4 | ECE binning convention fixed (§7). |
+| 2026-12-23 | 0.5 | Brier score convention fixed (§7). |

@@ -1,11 +1,11 @@
-"""ECE tests with answers worked out by hand."""
+"""ECE and Brier score tests with answers worked out by hand."""
 
 from __future__ import annotations
 
 import pytest
 import torch
 
-from visiontrust.evaluation.calibration_metrics import calibration_bins, expected_calibration_error
+from visiontrust.evaluation.calibration_metrics import brier_score, calibration_bins, expected_calibration_error
 
 
 def test_ece_hand_calculation():
@@ -39,3 +39,25 @@ def test_boundary_values_go_to_the_lower_bin():
 def test_bad_inputs_rejected(confidence, correct):
     with pytest.raises(ValueError):
         expected_calibration_error(torch.tensor(confidence), torch.tensor(correct))
+
+
+def test_brier_hand_calculation():
+    # Image 1: (0.7-1)^2 + 0.2^2 + 0.1^2 = 0.14
+    # Image 2: 0.7^2 + (0.2-1)^2 + 0.1^2 = 1.14    mean = 0.64
+    probabilities = torch.tensor([[0.7, 0.2, 0.1], [0.7, 0.2, 0.1]])
+    assert brier_score(probabilities, torch.tensor([0, 1])) == pytest.approx(0.64, abs=1e-6)
+
+
+def test_brier_best_and_worst_values():
+    certain = torch.tensor([[1.0, 0.0]])
+    assert brier_score(certain, torch.tensor([0])) == 0.0
+    assert brier_score(certain, torch.tensor([1])) == 2.0
+
+
+@pytest.mark.parametrize(
+    "probabilities, labels",
+    [([[2.0, -1.0]], [0]), ([[0.5, 0.4]], [0]), ([[0.5, 0.5]], [2]), ([[0.5, 0.5]], [0, 1])],
+)
+def test_brier_rejects_bad_inputs(probabilities, labels):
+    with pytest.raises(ValueError):
+        brier_score(torch.tensor(probabilities), torch.tensor(labels))

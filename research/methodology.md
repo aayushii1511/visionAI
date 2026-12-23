@@ -1,6 +1,6 @@
 # Methodology
 
-> **Status:** v0.5 (2026-12-23). The scope decisions recorded on 2026-12-13 are marked **✅ Confirmed**. Items still open are marked **[PROVISIONAL]** (a working choice that may change) or **[TO DECIDE]** (no choice made yet). Record every change in the revision history at the bottom.
+> **Status:** v0.6 (2026-12-23). The scope decisions recorded on 2026-12-13 are marked **✅ Confirmed**. Items still open are marked **[PROVISIONAL]** (a working choice that may change) or **[TO DECIDE]** (no choice made yet). Record every change in the revision history at the bottom.
 
 **Project:** *Evaluating Uncertainty-Based Cascaded Image Classification Under Corruption Shift.*
 
@@ -153,11 +153,11 @@ All metrics are reported for the clean test set ("severity 0") and for each CIFA
 | | Reliability diagrams | Visual check |
 | Selective prediction | Coverage | Fraction of images that receive a prediction (not abstained) |
 | | Selective risk | Error rate among the images that receive a prediction |
-| | Risk–coverage curve, AURC | **[PROVISIONAL]** AURC |
+| | Risk–coverage curve, AURC | Images answered in order of decreasing confidence; risk = error rate among those answered. AURC = mean risk over coverages 1/N … 1 (lower is better). Tied confidences share their errors evenly. ✅ Fixed 2026-12-23. |
 | Cascade | Escalation rate | Fraction of images sent to the second stage |
 | | Abstention rate | Fraction of images with no prediction (= 1 − coverage) |
 | | **Escalation aim** | **[DEFINITION NEEDED]** This term comes from the scope decisions, but its exact definition has not been written down yet. Candidates: (a) accuracy gain on escalated images (second stage correct minus first stage correct); (b) fraction of escalated images the first stage would have got wrong. Define it before implementing. |
-| Error detection | AUROC (correct vs. incorrect) | Positive class = incorrect prediction; score = uncertainty. Depends on accuracy, so compare across models with care. |
+| Error detection | AUROC (correct vs. incorrect) | Positive class = incorrect prediction; score = uncertainty (negative confidence); ties count half. Depends on accuracy, so compare across models with care. ✅ Fixed 2026-12-23. |
 | Cost | Expected cost per image | cost(stage 1) + escalation rate × cost(stage 2), using measured latency and/or FLOPs |
 | | Parameter count, latency, throughput, peak memory | See §8 |
 
@@ -202,3 +202,4 @@ All metrics are reported for the clean test set ("severity 0") and for each CIFA
 | 2026-12-13 | 0.3 | Option D adopted before any training results: 40k train / 5k validation (unchanged indices) / 5k calibration (seed 2026). Temperature and gate thresholds are now fitted on the calibration split (§4, §5, §6). |
 | 2026-12-23 | 0.4 | ECE binning convention fixed (§7). |
 | 2026-12-23 | 0.5 | Brier score convention fixed (§7). |
+| 2026-12-23 | 0.6 | AUROC and AURC conventions fixed (§7). |

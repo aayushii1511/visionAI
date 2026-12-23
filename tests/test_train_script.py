@@ -97,6 +97,7 @@ def test_training_script_never_iterates_calibration_or_test(script_module, monke
 
     # The calibration settings were taken from the config ...
     assert calls["calibration_size"] == 5000 and calls["calibration_seed"] == 2026
+    assert calls["seed"] == 42 and calls["split_seed"] == 42
     # ... training completed, and both split fingerprints were recorded in the checkpoint's config.
     run_dir = next(tmp_path.glob("baseline_cifar100_resnet18_seed42_ep1_mb1"))
     state = load_checkpoint(run_dir / "checkpoints" / "last.pt")

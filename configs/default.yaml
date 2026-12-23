@@ -19,7 +19,7 @@
 
 experiment:
   name: baseline_cifar100_resnet18   # also the run folder name: <name>_seed<seed>
-  seed: 42                    # Random seed: train/val split, weight init, shuffle order
+  seed: 42                    # Training seed: weight init and shuffle order (--seed overrides it)
   deterministic: true         # Ask PyTorch for deterministic algorithms (may be slower on GPU)
 
 paths:
@@ -33,9 +33,10 @@ data:
   dataset: cifar100           # only cifar100 is implemented
   corrupted_dataset: cifar100_c   # not implemented yet (corruption evaluation)
   # Split of the 50k official training images (methodology §4):
-  #   step 1: 45k pool / 5k validation      (seed: experiment.seed) -> checkpoint selection
+  #   step 1: 45k pool / 5k validation      (seed: split_seed)      -> checkpoint selection
   #   step 2: 40k train / 5k calibration    (seed: calibration_seed) -> temperature scaling, gate thresholds
   # Changing any of these changes the split (and its fingerprints): never change them for an existing run.
+  split_seed: 42              # train/validation split; fixed so every model trains on the same images
   validation_size: 5000
   calibration_size: 5000
   calibration_seed: 2026      # fixed constant chosen on 2026-12-13; independent of experiment.seed

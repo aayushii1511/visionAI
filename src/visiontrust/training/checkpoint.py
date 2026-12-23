@@ -18,6 +18,7 @@ RESUME_CRITICAL_KEYS = (
     "experiment.seed",
     "experiment.deterministic",
     "data.dataset",
+    "data.split_seed",
     "data.validation_size",
     "data.calibration_size",
     "data.calibration_seed",
@@ -129,6 +130,10 @@ def resume_config_mismatches(saved: dict[str, Any], current: dict[str, Any]) -> 
     mismatches = []
     for key in RESUME_CRITICAL_KEYS:
         saved_value, current_value = _get(saved, key), _get(current, key)
+        if key == "data.split_seed":
+            # Older checkpoints have no split_seed: the split used experiment.seed.
+            saved_value = _get(saved, "experiment.seed") if saved_value is None else saved_value
+            current_value = _get(current, "experiment.seed") if current_value is None else current_value
         if saved_value != current_value:
             mismatches.append(f"{key}: checkpoint has {saved_value!r}, current config has {current_value!r}")
     return mismatches

@@ -1,6 +1,6 @@
 # Methodology
 
-> **Status:** v0.6 (2026-12-23). The scope decisions recorded on 2026-12-13 are marked **✅ Confirmed**. Items still open are marked **[PROVISIONAL]** (a working choice that may change) or **[TO DECIDE]** (no choice made yet). Record every change in the revision history at the bottom.
+> **Status:** v0.7 (2026-12-23). The scope decisions recorded on 2026-12-13 are marked **✅ Confirmed**. Items still open are marked **[PROVISIONAL]** (a working choice that may change) or **[TO DECIDE]** (no choice made yet). Record every change in the revision history at the bottom.
 
 **Project:** *Evaluating Uncertainty-Based Cascaded Image Classification Under Corruption Shift.*
 
@@ -39,7 +39,7 @@ This is a **replication-and-extension empirical study**. It does **not** claim t
 - **Output:** the model returns raw **logits**. Softmax, temperature scaling and gating are applied outside the model, so every method works on the same saved logits.
 - **Why from scratch:** ImageNet weights would not fit the modified stem and would change calibration behaviour. The code rejects `pretrained: true`.
 
-**Second-stage (escalation) model: [TO DECIDE].** A cascade needs at least two models of different cost. ResNet-18 is the *initial* architecture. Which model is the cheaper first stage and which is the stronger second stage is still to be decided. Options include a lighter model (e.g. MobileNetV3) in front of ResNet-18, or ResNet-18 in front of a larger model. Every model in the cascade uses the training recipe in §3 where feasible.
+**Second-stage (escalation) model: ✅ Decided 2026-12-23.** A second CIFAR ResNet-18 with the same recipe and data split, trained with seed 43. The escalated prediction is the average of the two models' softmax probabilities (a 2-member ensemble, following Xia & Bouganis, ICCV 2023). Both stages have the same compute cost.
 
 ## 3. Baseline Training Recipe ✅ Confirmed
 
@@ -75,7 +75,7 @@ The augmentation and normalisation rows were not part of the explicit scope deci
 | CIFAR-100-C | 10,000 per corruption × severity | Corrupted official test set | **Final reporting only** | — | ⏳ Not implemented |
 
 **How the split is made (two seeded steps, `src/visiontrust/data/cifar.py`):**
-1. **Validation:** the 50,000 training indices are permuted with a dedicated generator seeded with `experiment.seed` (42). The first 5,000 become validation, and the other 45,000 form the training pool. This is exactly the original split, so the validation indices and their fingerprint are unchanged.
+1. **Validation:** the 50,000 training indices are permuted with a dedicated generator seeded with `data.split_seed` (42). The first 5,000 become validation, and the other 45,000 form the training pool. This is exactly the original split, so the validation indices and their fingerprint are unchanged.
 2. **Calibration:** the 45,000 pool indices (in ascending order) are permuted with a second dedicated generator seeded with `data.calibration_seed` (**2026**, a fixed constant chosen on 2026-12-13). The first 5,000 become calibration, and the other 40,000 are training.
 
 **Guarantees, checked by unit tests:**
@@ -103,7 +103,7 @@ Two limitations remain:
 | C. Split the 5,000 validation images in half | Rejected: 2,500 images (25 per class) is too few for threshold tuning |
 | **D. Separate 5,000-image calibration split from the training pool (40k / 5k / 5k)** | ✅ **Chosen** 2026-12-13, before the first full training run. The validation indices were kept unchanged. |
 
-**Open point [TO DECIDE] for multi-seed runs:** the validation split is seeded with `experiment.seed`. A future run with another seed (e.g. 0) would therefore get a different validation split, and so a different train/calibration pool. If multi-seed runs should share one fixed split, the split seed has to be separated from the training seed first. That separation must keep seed 42 for the existing split.
+**Split seed (✅ fixed 2026-12-23):** the validation split uses `data.split_seed` (42), independent of the training seed (`experiment.seed`). All models therefore share the same train, validation and calibration images, and the E01 split is unchanged.
 
 ## 5. Confidence and Uncertainty Scores
 
@@ -203,3 +203,4 @@ All metrics are reported for the clean test set ("severity 0") and for each CIFA
 | 2026-12-23 | 0.4 | ECE binning convention fixed (§7). |
 | 2026-12-23 | 0.5 | Brier score convention fixed (§7). |
 | 2026-12-23 | 0.6 | AUROC and AURC conventions fixed (§7). |
+| 2026-12-23 | 0.7 | Second stage decided (ResNet-18, seed 43); split seed separated from training seed. |

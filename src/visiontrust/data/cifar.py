@@ -2,7 +2,7 @@
 
 The official CIFAR-100 training set (50,000 images) is split in two seeded steps:
 
-1. 45,000 / 5,000 -> train pool / **validation** (seed = ``experiment.seed``).
+1. 45,000 / 5,000 -> train pool / **validation** (seed = ``data.split_seed``).
    This step is unchanged from the original design, so the validation indices
    (fingerprint ``54dfa5a1851a7a2a`` for seed 42) stay exactly the same.
 2. The 45,000-image pool -> 40,000 **train** / 5,000 **calibration**
@@ -252,6 +252,7 @@ def get_cifar100_dataloaders(
     calibration_seed: int,
     device: str | torch.device = "cpu",
     download: bool = True,
+    split_seed: int | None = None,
 ) -> CIFAR100DataLoaders:
     """Create CIFAR-100 training, validation, calibration and test DataLoaders.
 
@@ -267,13 +268,16 @@ def get_cifar100_dataloaders(
         num_workers: Number of DataLoader worker processes (0 = load in the
             main process, the simplest and safest option on Windows).
         validation_size: Number of training images to hold out for validation.
-        seed: Seed for the train/validation split and the training shuffle order.
+        seed: Seed for the training shuffle order (and for the split if
+            ``split_seed`` is None).
         calibration_size: Number of images moved from the training pool into
             the calibration subset.
         calibration_seed: Seed for the training/calibration split.
         device: Device the batches will be moved to. Only used to decide
             whether to enable ``pin_memory`` (useful for CUDA, pointless for CPU).
         download: Download CIFAR-100 into ``data_dir`` if it is not there yet.
+        split_seed: Seed for the train/validation split. Keep it fixed when
+            training several models, so they all see the same images.
 
     Returns:
         A :class:`CIFAR100DataLoaders` with fields ``train``, ``val``,
@@ -281,6 +285,7 @@ def get_cifar100_dataloaders(
     """
     data_dir = Path(data_dir)
     pin_memory = torch.device(device).type == "cuda"
+    split_seed = seed if split_seed is None else split_seed
 
     # Two views of the same official training images, differing only in their
     # transform. Train indices use the augmenting view; validation and
@@ -296,16 +301,16 @@ def get_cifar100_dataloaders(
     )
 
     split = make_cifar100_split_indices(
-        len(train_view), validation_size, seed, calibration_size, calibration_seed
+        len(train_view), validation_size, split_seed, calibration_size, calibration_seed
     )
     train_subset = Subset(train_view, split.train)
     val_subset = Subset(eval_view, split.val)
     calibration_subset = Subset(eval_view, split.calibration)
 
     logger.info(
-        "CIFAR-100 split (seed=%d, calibration_seed=%d): %d train, %d validation, "
+        "CIFAR-100 split (split_seed=%d, calibration_seed=%d): %d train, %d validation, "
         "%d calibration, %d test images.",
-        seed,
+        split_seed,
         calibration_seed,
         len(train_subset),
         len(val_subset),

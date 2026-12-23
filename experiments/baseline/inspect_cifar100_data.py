@@ -46,6 +46,7 @@ def main() -> None:
         seed=cfg["experiment"]["seed"],
         calibration_size=cfg["data"]["calibration_size"],
         calibration_seed=cfg["data"]["calibration_seed"],
+        split_seed=cfg["data"]["split_seed"],
         device=device,
     )
     train_loader = loaders.train

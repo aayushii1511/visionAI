@@ -29,6 +29,17 @@ Non-experiment entries (decisions, setup, reading) can use `NOTE-<number>`.
 
 ## Entries
 
+### NOTE-004: Second-stage model and fixed split seed
+
+- **Date:** 2026-12-23
+- **Experiment ID:** NOTE-004
+- **Objective:** Choose the second stage of the cascade and keep its data split identical to E01.
+- **Decision:** Second stage = a second CIFAR ResNet-18 trained with seed 43; escalated predictions average both models' softmax probabilities. Alternatives considered: a smaller first-stage model, or a larger second-stage model. New `data.split_seed: 42` separates the validation split from the training seed.
+- **Results:** None.
+- **Observations:** With the old code, seed 43 would have changed the split, so calibration images of one model could have been training images of the other.
+- **Problems:** The two members share an architecture, so the gain from escalation may be small.
+- **Next steps:** Train `E03-baseline-resnet18-seed43` on Colab.
+
 ### E02-temperature-scaling-resnet18-seed42: Temperature scaling of the E01 model
 
 - **Date:** 2026-12-23

@@ -108,6 +108,8 @@ def loaders_from_checkpoint(
         calibration_size=data["calibration_size"],
         calibration_seed=data["calibration_seed"],
         device=device,
+        # Checkpoints from before split_seed existed (E01) split with the training seed.
+        split_seed=data.get("split_seed", config["experiment"]["seed"]),
     )
     verify_split_fingerprints(config, loaders)
     return loaders

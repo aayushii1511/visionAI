@@ -51,6 +51,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--resume", action="store_true", help="Continue from the run's checkpoints/last.pt.")
     parser.add_argument("--data-dir", type=str, help="Override paths.data_dir (machine-specific).")
     parser.add_argument("--output-dir", type=str, help="Override paths.output_dir (e.g. a Google Drive folder).")
+    parser.add_argument("--seed", type=int, help="Override experiment.seed (weights and shuffling, not the data split).")
     parser.add_argument("--run-name", type=str, help="Override the automatic run folder name.")
     # Smoke-test options. They change the run, so they are recorded in the
     # saved config and added to the run name.
@@ -117,6 +118,8 @@ def main() -> None:
         cfg["paths"]["output_dir"] = args.output_dir
     if args.epochs is not None:
         cfg["training"]["epochs"] = args.epochs
+    if args.seed is not None:
+        cfg["experiment"]["seed"] = args.seed
     cfg["run"] = {"max_batches": args.max_batches, "synthetic": args.synthetic}
 
     if cfg["data"]["dataset"] != "cifar100":
@@ -158,6 +161,7 @@ def main() -> None:
             seed=seed,
             calibration_size=cfg["data"]["calibration_size"],
             calibration_seed=cfg["data"]["calibration_seed"],
+            split_seed=cfg["data"]["split_seed"],
             device=device,
         )
         train_loader, val_loader = loaders.train, loaders.val

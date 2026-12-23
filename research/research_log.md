@@ -29,6 +29,19 @@ Non-experiment entries (decisions, setup, reading) can use `NOTE-<number>`.
 
 ## Entries
 
+### E03-baseline-resnet18-seed43: Second cascade member
+
+- **Date:** 2026-12-23
+- **Experiment ID:** E03-baseline-resnet18-seed43
+- **Objective:** Train the second ResNet-18 for the two-member cascade (NOTE-004).
+- **Configuration:** `configs/default.yaml` with `--seed 43`, split_seed 42. Git commit `70e2a19`.
+- **Dataset and model:** CIFAR-100, same splits as E01 (validation `54dfa5a1851a7a2a`, calibration `422688e1127aead3`). CIFAR ResNet-18 from scratch.
+- **Environment:** Google Colab, Tesla T4, PyTorch 2.14.1+cu130, Python 3.13.18.
+- **Results:** 100 epochs, not resumed. Best validation accuracy **75.38% at epoch 97** (train 99.97%). Epoch 100: train 99.99%, validation 75.20%. `best.pt` SHA-256 `d558cd631fd48abc06aac695fed911887faa6d039766fd1cb65243ca58077907`. The recovered `best.pt` reproduced 3769/5000 on the laptop CPU.
+- **Observations:** Large train-validation gap, as in E01. Test set not used.
+- **Problems:** Google Drive ran out of storage, leaving both checkpoint files in the Drive run folder truncated. Intact epoch-97 and epoch-100 checkpoints were recovered from the Colab Drive cache before the runtime ended; no retraining. Verified copy kept on the laptop: `C:\visiontrust_backup\E03\`.
+- **Next steps:** Free Drive space and restore the checkpoint there; make checkpoint saving safe against a full Drive; implement the two-member cascade.
+
 ### NOTE-004: Second-stage model and fixed split seed
 
 - **Date:** 2026-12-23

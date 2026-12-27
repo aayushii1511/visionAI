@@ -29,6 +29,42 @@ Non-experiment entries (decisions, setup, reading) can use `NOTE-<number>`.
 
 ## Entries
 
+### E06: Third ResNet-18 (seed 44)
+
+- **Date:** 2026-12-27
+- **Experiment ID:** E06-resnet18-seed44
+- **Objective:** Another model, to test whether the gating result depends on the first pair.
+- **Configuration:** `experiments/baseline/train_resnet18.py --seed 44`; same recipe and data split as E01 and E03.
+- **Splits:** validation `54dfa5a1851a7a2a`, calibration `422688e1127aead3`.
+- **Git commit / environment:** 6aa7cd8; Google Colab Tesla T4, torch 2.14.1+cu130, Python 3.13.18.
+- **Results:** best validation accuracy 75.16% (epoch 95); final epoch 74.86% validation, 99.97% train.
+- **Checkpoint:** `best.pt` SHA-256 `703c315fb7e3f3d0d6881b276e13f0c92a486ac39d217cbd70ae9ff658bc948b`; copy on the laptop (checksum verified). No Drive copy.
+- **Observations:** Train-validation gap similar to E01 and E03.
+- **Next steps:** Fix the analysis plan for additional pairs before evaluating them on the test set.
+
+### E05-analysis: Window versus single threshold
+
+- **Date:** 2026-12-27
+- **Experiment ID:** E05-analysis
+- **Objective:** Planned intervals, and an exploratory comparison at equal model-2 use.
+- **Configuration:** `experiments/corruptions/analyze_gating.py`; saved E05 logits; 80% coverage; 1,000 paired resamples, seed 2026.
+- **Data:** test set (severity 0) and the 15 standard corruptions.
+- **Git commit:** 6aa7cd8.
+- **Results:** window minus single threshold, selective-risk points [95% interval]; negative favours the window.
+
+| Severity | Planned (frozen thresholds) | Same cost 20% (exploratory) | Same cost 30% (exploratory) |
+|---|---|---|---|
+| 0 | -1.11 [-1.40, -0.71] | -1.09 [-1.39, -0.69] | -0.11 [-0.36, +0.08] |
+| 1 | +0.15 [+0.02, +0.28] | -0.78 [-0.89, -0.67] | -0.29 [-0.36, -0.21] |
+| 2 | +0.51 [+0.39, +0.64] | -0.75 [-0.87, -0.67] | -0.33 [-0.40, -0.24] |
+| 3 | +0.72 [+0.58, +0.85] | -0.64 [-0.74, -0.54] | -0.27 [-0.34, -0.19] |
+| 4 | +0.88 [+0.76, +1.02] | -0.59 [-0.68, -0.48] | -0.25 [-0.32, -0.16] |
+| 5 | +0.86 [+0.74, +0.98] | -0.39 [-0.47, -0.30] | -0.19 [-0.26, -0.12] |
+
+- **Observations:** With frozen thresholds the window gate is better on clean images and worse on corrupted ones, where it also sends fewer images to model 2 (35% against 51% at severity 5). With equal model-2 use it is better on corrupted images at both levels tested.
+- **Problems:** The same-cost analysis was chosen after seeing the E05 table, and it resets thresholds from a batch of unlabeled images of the same condition. Intervals cover image sampling only. One pair of models.
+- **Next steps:** Repeat with more model pairs.
+
 ### E05: Clean test and CIFAR-100-C
 
 - **Date:** 2026-12-27

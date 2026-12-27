@@ -29,6 +29,26 @@ Non-experiment entries (decisions, setup, reading) can use `NOTE-<number>`.
 
 ## Entries
 
+### E04-bootstrap: Matched coverage and uncertainty
+
+- **Date:** 2026-12-27
+- **Experiment ID:** E04-bootstrap
+- **Objective:** Check whether the E04 differences survive equal coverage and resampling of the images.
+- **Configuration:** `experiments/cascade/bootstrap_gating.py`; saved E04 logits; 80% coverage; paired bootstrap, 10,000 resamples, seed 2026; 95% percentile intervals.
+- **Data:** validation split (5,000); gates from the calibration split. Test set not used.
+- **Git commit:** 5d336ce.
+- **Results (selective risk):** stage 1 only 14.38%; single threshold 13.85%; window 12.95%; always both 12.73%.
+
+| Difference | Points | 95% interval |
+|------------|--------|--------------|
+| Window minus single threshold | -0.90 | -1.33 to -0.42 |
+| Window minus always both | +0.23 | -0.15 to +0.62 |
+| Single threshold minus stage 1 only | -0.53 | -0.98 to -0.15 |
+
+- **Observations:** On these images the window gate made fewer errors than the single threshold at the same compute cost. No clear difference from always running both models (this does not show they are equal).
+- **Problems:** Intervals cover only the sampling of validation images, not threshold choice or model training. One pair of models. Validation split also selected the best epochs.
+- **Next steps:** Test whether the result holds under CIFAR-100-C corruptions and with more seeds.
+
 ### E04: First gating comparison (development preview)
 
 - **Date:** 2026-12-23

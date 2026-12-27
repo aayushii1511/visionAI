@@ -1,6 +1,6 @@
 # Methodology
 
-> **Status:** v0.9 (2026-12-27). The scope decisions recorded on 2026-12-13 are marked **✅ Confirmed**. Items still open are marked **[PROVISIONAL]** (a working choice that may change) or **[TO DECIDE]** (no choice made yet). Record every change in the revision history at the bottom.
+> **Status:** v1.0 (2026-12-28). The scope decisions recorded on 2026-12-13 are marked **✅ Confirmed**. Items still open are marked **[PROVISIONAL]** (a working choice that may change) or **[TO DECIDE]** (no choice made yet). Record every change in the revision history at the bottom.
 
 **Project:** *Evaluating Uncertainty-Based Cascaded Image Classification Under Corruption Shift.*
 
@@ -194,6 +194,19 @@ All metrics are reported for the clean test set ("severity 0") and for each CIFA
 - **Uncertainty:** paired bootstrap over test images, using the same resampled images across corruptions.
 - All results are reported, whatever they show.
 
+### 9.2 Replication with a second model pair
+
+✅ **Fixed 2026-12-28, before any test-set or CIFAR-100-C results of this pair.**
+
+- **Pair B:** stage 1 = seed 44, stage 2 = seed 45. It shares no model with pair A (seeds 42, 43).
+- **Procedure:** identical scripts and settings (`run_gating.py`, `run_test_evaluation.py`, `analyze_gating.py`), with separate output folders. The experiment IDs written inside the JSON files are those of pair A; the folder name identifies the pair.
+- **Predictions, taken from the pair A results** (window minus single threshold, selective risk at 80% coverage):
+  1. Equal model-2 use of 20%: negative at severities 0 to 5.
+  2. Equal model-2 use of 30%: negative at severities 1 to 5; no prediction for clean images.
+  3. Frozen thresholds: negative on clean images; positive at severities 1 to 5, with the window using model 2 less often.
+- **Criterion:** a prediction is replicated if the difference has the predicted sign and its 95% interval excludes zero. All are reported.
+- **Limit:** the test images are the same as for pair A, so this tests sensitivity to model training, not to new images.
+
 ## 10. Threats to Validity (to expand)
 
 - **Image resolution:** results on 32×32 CIFAR images may not carry over to high-resolution images.
@@ -217,3 +230,4 @@ All metrics are reported for the clean test set ("severity 0") and for each CIFA
 | 2026-12-23 | 0.7 | Second stage decided (ResNet-18, seed 43); split seed separated from training seed. |
 | 2026-12-23 | 0.8 | Gating rules fixed (§6): both gates may abstain; 80% coverage, 20% escalation. |
 | 2026-12-27 | 0.9 | Final evaluation plan fixed (§9.1). |
+| 2026-12-28 | 1.0 | Replication plan for a second model pair fixed (§9.2). |

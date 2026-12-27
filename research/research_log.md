@@ -29,6 +29,17 @@ Non-experiment entries (decisions, setup, reading) can use `NOTE-<number>`.
 
 ## Entries
 
+### E07: Fourth ResNet-18 (seed 45)
+
+- **Date:** 2026-12-28
+- **Experiment ID:** E07-resnet18-seed45
+- **Objective:** Second stage of the replication pair (methodology 9.2).
+- **Configuration:** `experiments/baseline/train_resnet18.py --seed 45`; same recipe and data split as E01.
+- **Git commit / environment:** Google Colab GPU; details in the run's `train.log`.
+- **Results:** best validation accuracy 75.34% (epoch 85).
+- **Checkpoint:** `best.pt` SHA-256 `49f226adaeacfaffbea71eb0a91414328ad31ac78f302d65d6365350995e6e77`; copy on the laptop. No Drive copy.
+- **Next steps:** Evaluate pair B (seeds 44, 45).
+
 ### E06: Third ResNet-18 (seed 44)
 
 - **Date:** 2026-12-27

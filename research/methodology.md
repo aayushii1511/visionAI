@@ -1,6 +1,6 @@
 # Methodology
 
-> **Status:** v0.8 (2026-12-23). The scope decisions recorded on 2026-12-13 are marked **✅ Confirmed**. Items still open are marked **[PROVISIONAL]** (a working choice that may change) or **[TO DECIDE]** (no choice made yet). Record every change in the revision history at the bottom.
+> **Status:** v0.9 (2026-12-27). The scope decisions recorded on 2026-12-13 are marked **✅ Confirmed**. Items still open are marked **[PROVISIONAL]** (a working choice that may change) or **[TO DECIDE]** (no choice made yet). Record every change in the revision history at the bottom.
 
 **Project:** *Evaluating Uncertainty-Based Cascaded Image Classification Under Corruption Shift.*
 
@@ -184,6 +184,16 @@ All metrics are reported for the clean test set ("severity 0") and for each CIFA
 - **Statistical comparison [PROVISIONAL]:** bootstrap confidence intervals over test images, or significance tests, to be decided after the literature review.
 - **Logging:** every run gets an ID and an entry in `research/research_log.md`.
 
+### 9.1 Final evaluation plan
+
+✅ **Fixed 2026-12-27, before any test-set or CIFAR-100-C results.**
+
+- **Frozen:** the gates (§6) and the temperature come from the calibration split only.
+- **Primary comparison:** selective risk at matched 80% coverage, window minus single threshold, stage order seed 42 then seed 43, on (a) the clean test set and (b) each severity, averaged over the 15 standard corruptions.
+- **Secondary:** coverage, selective risk and escalation with the frozen thresholds; accuracy, ECE, Brier, error-detection AUROC and AURC; comparison with always running both models; reverse stage order; temperature-scaled MSP; the 4 extra corruptions, reported separately.
+- **Uncertainty:** paired bootstrap over test images, using the same resampled images across corruptions.
+- All results are reported, whatever they show.
+
 ## 10. Threats to Validity (to expand)
 
 - **Image resolution:** results on 32×32 CIFAR images may not carry over to high-resolution images.
@@ -206,3 +216,4 @@ All metrics are reported for the clean test set ("severity 0") and for each CIFA
 | 2026-12-23 | 0.6 | AUROC and AURC conventions fixed (§7). |
 | 2026-12-23 | 0.7 | Second stage decided (ResNet-18, seed 43); split seed separated from training seed. |
 | 2026-12-23 | 0.8 | Gating rules fixed (§6): both gates may abstain; 80% coverage, 20% escalation. |
+| 2026-12-27 | 0.9 | Final evaluation plan fixed (§9.1). |

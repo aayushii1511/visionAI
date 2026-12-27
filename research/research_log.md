@@ -29,6 +29,29 @@ Non-experiment entries (decisions, setup, reading) can use `NOTE-<number>`.
 
 ## Entries
 
+### E04: First gating comparison (development preview)
+
+- **Date:** 2026-12-23
+- **Experiment ID:** E04-gating-validation
+- **Objective:** Compare the two gates at about 80% coverage and 20% escalation.
+- **Configuration:** `experiments/cascade/run_gating.py`; stage 1 = E01 (seed 42), stage 2 = E03 (seed 43), averaged softmax, MSP without temperature scaling.
+- **Data:** thresholds fitted on the calibration split (5,000), results reported on the validation split (5,000). Test set not used.
+- **Git commit / environment:** f306f44; Windows laptop CPU, Python 3.12.10, torch 2.15.0+cpu. An unrelated README had an uncommitted edit.
+- **Checkpoint SHA-256:** 0e066ef6... (E01), d558cd63... (E03).
+- **Results:**
+
+| Method | Coverage | Selective risk | Escalation | Models per image |
+|--------|----------|----------------|------------|------------------|
+| Stage 1 only | 80.22% | 14.49% | 0% | 1.00 |
+| Single threshold | 81.32% | 14.36% | 19.78% | 1.20 |
+| Window | 80.68% | 13.21% | 19.90% | 1.20 |
+| Always both | 81.56% | 13.34% | 100% | 2.00 |
+
+  Full-coverage accuracy: model 1 75.60%, model 2 75.38%, average 77.18%.
+- **Observations:** In this run the window gate had lower selective risk than the single threshold at the same compute cost, and was close to always running both models.
+- **Problems:** No uncertainty estimate yet, so the differences may be noise. Coverage differs between methods by up to 1.3 points because thresholds come from another split. The validation split also selected each model's best epoch. One pair of models.
+- **Next steps:** Paired bootstrap intervals and risk at exactly matched coverage, using the saved logits.
+
 ### NOTE-005: Gating rules fixed
 
 - **Date:** 2026-12-23

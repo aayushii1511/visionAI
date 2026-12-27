@@ -29,6 +29,29 @@ Non-experiment entries (decisions, setup, reading) can use `NOTE-<number>`.
 
 ## Entries
 
+### E05: Clean test and CIFAR-100-C
+
+- **Date:** 2026-12-27
+- **Experiment ID:** E05-test-evaluation
+- **Objective:** Planned comparison of methodology section 9.1.
+- **Configuration:** `experiments/corruptions/run_test_evaluation.py`; E01 then E03; gates from calibration, frozen.
+- **Data:** official test set and CIFAR-100-C (19 corruptions x 5 severities); tables average the 15 standard ones.
+- **Git commit:** 2067d8e (plan committed before the results).
+- **Results:** selective risk (%) at matched 80% coverage, and share of images sent to model 2.
+
+| Severity | Model 1 accuracy | Stage 1 only | Single | Window | Both | Model 2 use: single | Model 2 use: window |
+|---|---|---|---|---|---|---|---|
+| 0 | 75.1 | 14.24 | 13.71 | 12.60 | 12.44 | 19.9 | 19.7 |
+| 1 | 62.2 | 28.47 | 26.77 | 26.92 | 25.97 | 31.5 | 26.1 |
+| 2 | 54.2 | 37.46 | 35.37 | 35.88 | 34.62 | 37.9 | 29.1 |
+| 3 | 47.7 | 44.81 | 42.76 | 43.48 | 42.18 | 42.2 | 31.1 |
+| 4 | 41.0 | 52.70 | 50.63 | 51.51 | 50.16 | 45.9 | 32.7 |
+| 5 | 31.5 | 63.62 | 61.89 | 62.75 | 61.55 | 50.9 | 34.7 |
+
+- **Observations:** Window is ahead on clean images; single threshold is ahead at severities 1-5 but uses model 2 more often, so the comparison is not at equal cost there.
+- **Problems:** The plan assumed frozen thresholds would keep costs equal under corruption. They do not. No intervals yet. One pair of models.
+- **Next steps:** `analyze_gating.py`: planned intervals, plus an exploratory same-cost comparison decided after seeing this table.
+
 ### E04-bootstrap: Matched coverage and uncertainty
 
 - **Date:** 2026-12-27

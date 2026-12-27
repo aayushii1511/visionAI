@@ -45,3 +45,39 @@ def paired_bootstrap_difference(
     low, high = torch.quantile(differences, torch.tensor([0.025, 0.975], dtype=torch.float64)).tolist()
     point = risk_at_coverage(*first, coverage) - risk_at_coverage(*second, coverage)
     return {"difference": point, "ci95_low": low, "ci95_high": high}
+
+
+def paired_bootstrap_mean_difference(
+    first: tuple[torch.Tensor, torch.Tensor],
+    second: tuple[torch.Tensor, torch.Tensor],
+    coverage: float = 0.8,
+    num_resamples: int = 1000,
+    seed: int = 2026,
+) -> dict[str, float]:
+    """Like :func:`paired_bootstrap_difference`, averaged over several conditions.
+
+    Each tensor has shape (conditions, images), and image i is the same picture
+    in every condition. One resample of images is therefore used for all
+    conditions and both methods.
+    """
+    if first[0].ndim != 2 or first[0].shape != second[0].shape:
+        raise ValueError("Expected two (conditions, images) pairs of equal shape.")
+    n = first[0].shape[1]
+    answered = round(coverage * n)
+    if not 1 <= answered <= n:
+        raise ValueError("coverage must select at least one image and at most all of them.")
+
+    def mean_risk(method, rows):
+        confidence, correct = method[0][:, rows], method[1][:, rows]
+        chosen = confidence.topk(answered, dim=1).indices
+        return 1 - correct.gather(1, chosen).double().mean().item()
+
+    generator = torch.Generator().manual_seed(seed)
+    differences = torch.empty(num_resamples, dtype=torch.float64)
+    for i in range(num_resamples):
+        rows = torch.randint(n, (n,), generator=generator)
+        differences[i] = mean_risk(first, rows) - mean_risk(second, rows)
+    low, high = torch.quantile(differences, torch.tensor([0.025, 0.975], dtype=torch.float64)).tolist()
+    everything = torch.arange(n)
+    point = mean_risk(first, everything) - mean_risk(second, everything)
+    return {"difference": point, "ci95_low": low, "ci95_high": high}

@@ -1,0 +1,565 @@
+{
+  "temperatures": [
+    1.1454857941983014,
+    1.137056722176295
+  ],
+  "coverage": 0.8,
+  "num_resamples": 1000,
+  "seed": 2026,
+  "unscaled": {
+    "planned": {
+      "0": {
+        "difference": -0.011125000000000052,
+        "ci95_low": -0.014000000000000012,
+        "ci95_high": -0.007124999999999937,
+        "window": {
+          "coverage": 0.8007,
+          "selective_risk": 0.12626451854627202,
+          "escalation_rate": 0.1971
+        },
+        "single_threshold": {
+          "coverage": 0.8059,
+          "selective_risk": 0.13934731356247673,
+          "escalation_rate": 0.1987
+        }
+      },
+      "1": {
+        "difference": 0.0015416666666666634,
+        "ci95_low": 0.00024999999999997247,
+        "ci95_high": 0.0027754166666666383,
+        "window": {
+          "coverage": 0.6782666666666667,
+          "selective_risk": 0.21261063100379102,
+          "escalation_rate": 0.26062
+        },
+        "single_threshold": {
+          "coverage": 0.6911066666666666,
+          "selective_risk": 0.22975553115758596,
+          "escalation_rate": 0.31538
+        }
+      },
+      "2": {
+        "difference": 0.0050916666666666055,
+        "ci95_low": 0.0038833333333333497,
+        "ci95_high": 0.006408541666666681,
+        "window": {
+          "coverage": 0.6093466666666667,
+          "selective_risk": 0.2719806498626873,
+          "escalation_rate": 0.2912266666666667
+        },
+        "single_threshold": {
+          "coverage": 0.62616,
+          "selective_risk": 0.291927749279744,
+          "escalation_rate": 0.3790866666666667
+        }
+      },
+      "3": {
+        "difference": 0.007233333333333314,
+        "ci95_low": 0.005841458333333299,
+        "ci95_high": 0.00850833333333334,
+        "window": {
+          "coverage": 0.56206,
+          "selective_risk": 0.3352903365239181,
+          "escalation_rate": 0.3109733333333333
+        },
+        "single_threshold": {
+          "coverage": 0.58222,
+          "selective_risk": 0.356615670644708,
+          "escalation_rate": 0.42235333333333336
+        }
+      },
+      "4": {
+        "difference": 0.008816666666666695,
+        "ci95_low": 0.007591041666666664,
+        "ci95_high": 0.010241875000000036,
+        "window": {
+          "coverage": 0.519,
+          "selective_risk": 0.4093162520643922,
+          "escalation_rate": 0.3271866666666667
+        },
+        "single_threshold": {
+          "coverage": 0.54228,
+          "selective_risk": 0.4300292084889532,
+          "escalation_rate": 0.45910666666666666
+        }
+      },
+      "5": {
+        "difference": 0.008600000000000052,
+        "ci95_low": 0.007366458333333409,
+        "ci95_high": 0.009800208333333251,
+        "window": {
+          "coverage": 0.46397333333333335,
+          "selective_risk": 0.5144977890218162,
+          "escalation_rate": 0.34735333333333335
+        },
+        "single_threshold": {
+          "coverage": 0.49243333333333333,
+          "selective_risk": 0.5364024994427602,
+          "escalation_rate": 0.50856
+        }
+      }
+    },
+    "same_cost_20": {
+      "0": {
+        "difference": -0.010874999999999968,
+        "ci95_low": -0.013874999999999974,
+        "ci95_high": -0.0068749999999999645,
+        "window": {
+          "coverage": 0.8,
+          "selective_risk": 0.126125,
+          "escalation_rate": 0.2
+        },
+        "single_threshold": {
+          "coverage": 0.8,
+          "selective_risk": 0.137,
+          "escalation_rate": 0.2
+        }
+      },
+      "1": {
+        "difference": -0.0077666666666666995,
+        "ci95_low": -0.00890020833333335,
+        "ci95_high": -0.0067414583333334195,
+        "window": {
+          "coverage": 0.8,
+          "selective_risk": 0.2689833333333333,
+          "escalation_rate": 0.2
+        },
+        "single_threshold": {
+          "coverage": 0.8,
+          "selective_risk": 0.27675,
+          "escalation_rate": 0.2
+        }
+      },
+      "2": {
+        "difference": -0.007541666666666669,
+        "ci95_low": -0.008659583333333323,
+        "ci95_high": -0.0066829166666667085,
+        "window": {
+          "coverage": 0.8,
+          "selective_risk": 0.3593083333333333,
+          "escalation_rate": 0.2
+        },
+        "single_threshold": {
+          "coverage": 0.8,
+          "selective_risk": 0.36685,
+          "escalation_rate": 0.2
+        }
+      },
+      "3": {
+        "difference": -0.006350000000000078,
+        "ci95_low": -0.007358333333333247,
+        "ci95_high": -0.005400000000000069,
+        "window": {
+          "coverage": 0.8,
+          "selective_risk": 0.43440833333333334,
+          "escalation_rate": 0.2
+        },
+        "single_threshold": {
+          "coverage": 0.8,
+          "selective_risk": 0.4407583333333333,
+          "escalation_rate": 0.2
+        }
+      },
+      "4": {
+        "difference": -0.005866666666666687,
+        "ci95_low": -0.006783333333333363,
+        "ci95_high": -0.004849583333333244,
+        "window": {
+          "coverage": 0.8,
+          "selective_risk": 0.514675,
+          "escalation_rate": 0.2
+        },
+        "single_threshold": {
+          "coverage": 0.8,
+          "selective_risk": 0.5205416666666667,
+          "escalation_rate": 0.2
+        }
+      },
+      "5": {
+        "difference": -0.0039000000000000146,
+        "ci95_low": -0.004658541666666652,
+        "ci95_high": -0.0029750000000000583,
+        "window": {
+          "coverage": 0.8,
+          "selective_risk": 0.6267083333333333,
+          "escalation_rate": 0.2
+        },
+        "single_threshold": {
+          "coverage": 0.8,
+          "selective_risk": 0.6306083333333333,
+          "escalation_rate": 0.2
+        }
+      }
+    },
+    "same_cost_30": {
+      "0": {
+        "difference": -0.0011250000000000426,
+        "ci95_low": -0.0036249999999999893,
+        "ci95_high": 0.0007500000000000284,
+        "window": {
+          "coverage": 0.8,
+          "selective_risk": 0.1255,
+          "escalation_rate": 0.3
+        },
+        "single_threshold": {
+          "coverage": 0.8,
+          "selective_risk": 0.126625,
+          "escalation_rate": 0.3
+        }
+      },
+      "1": {
+        "difference": -0.0029000000000000137,
+        "ci95_low": -0.0036335416666667094,
+        "ci95_high": -0.0020831249999999943,
+        "window": {
+          "coverage": 0.8,
+          "selective_risk": 0.264775,
+          "escalation_rate": 0.3
+        },
+        "single_threshold": {
+          "coverage": 0.8,
+          "selective_risk": 0.267675,
+          "escalation_rate": 0.3
+        }
+      },
+      "2": {
+        "difference": -0.003283333333333416,
+        "ci95_low": -0.00404166666666661,
+        "ci95_high": -0.0023829166666666296,
+        "window": {
+          "coverage": 0.8,
+          "selective_risk": 0.3542166666666667,
+          "escalation_rate": 0.3
+        },
+        "single_threshold": {
+          "coverage": 0.8,
+          "selective_risk": 0.3575,
+          "escalation_rate": 0.3
+        }
+      },
+      "3": {
+        "difference": -0.0027000000000000357,
+        "ci95_low": -0.003441666666666676,
+        "ci95_high": -0.0019000000000000128,
+        "window": {
+          "coverage": 0.8,
+          "selective_risk": 0.4301083333333333,
+          "escalation_rate": 0.3
+        },
+        "single_threshold": {
+          "coverage": 0.8,
+          "selective_risk": 0.4328083333333333,
+          "escalation_rate": 0.3
+        }
+      },
+      "4": {
+        "difference": -0.002483333333333393,
+        "ci95_low": -0.003191875000000033,
+        "ci95_high": -0.0016414583333333207,
+        "window": {
+          "coverage": 0.8,
+          "selective_risk": 0.5107,
+          "escalation_rate": 0.3
+        },
+        "single_threshold": {
+          "coverage": 0.8,
+          "selective_risk": 0.5131833333333333,
+          "escalation_rate": 0.3
+        }
+      },
+      "5": {
+        "difference": -0.0019333333333333425,
+        "ci95_low": -0.0025585416666667722,
+        "ci95_high": -0.0011664583333333175,
+        "window": {
+          "coverage": 0.8,
+          "selective_risk": 0.6236750000000001,
+          "escalation_rate": 0.3
+        },
+        "single_threshold": {
+          "coverage": 0.8,
+          "selective_risk": 0.6256083333333333,
+          "escalation_rate": 0.3
+        }
+      }
+    }
+  },
+  "scaled": {
+    "planned": {
+      "0": {
+        "difference": -0.01012500000000005,
+        "ci95_low": -0.013378125000000024,
+        "ci95_high": -0.00624687499999998,
+        "window": {
+          "coverage": 0.8025,
+          "selective_risk": 0.1297196261682243,
+          "escalation_rate": 0.1981
+        },
+        "single_threshold": {
+          "coverage": 0.8111,
+          "selective_risk": 0.14153618542719762,
+          "escalation_rate": 0.2002
+        }
+      },
+      "1": {
+        "difference": 0.0016916666666666469,
+        "ci95_low": 0.0003583333333333466,
+        "ci95_high": 0.0030918750000000464,
+        "window": {
+          "coverage": 0.6759933333333333,
+          "selective_risk": 0.21298696742350007,
+          "escalation_rate": 0.2626
+        },
+        "single_threshold": {
+          "coverage": 0.6896066666666666,
+          "selective_risk": 0.22872682423565488,
+          "escalation_rate": 0.32299333333333335
+        }
+      },
+      "2": {
+        "difference": 0.005049999999999999,
+        "ci95_low": 0.0037831250000000287,
+        "ci95_high": 0.006358333333333355,
+        "window": {
+          "coverage": 0.60578,
+          "selective_risk": 0.27124856418402693,
+          "escalation_rate": 0.29407333333333335
+        },
+        "single_threshold": {
+          "coverage": 0.62308,
+          "selective_risk": 0.2902228084108245,
+          "escalation_rate": 0.38996000000000003
+        }
+      },
+      "3": {
+        "difference": 0.006849999999999912,
+        "ci95_low": 0.005558333333333332,
+        "ci95_high": 0.008233333333333315,
+        "window": {
+          "coverage": 0.5573133333333333,
+          "selective_risk": 0.3332099403867314,
+          "escalation_rate": 0.3135
+        },
+        "single_threshold": {
+          "coverage": 0.5777733333333334,
+          "selective_risk": 0.3536097136474886,
+          "escalation_rate": 0.43405999999999995
+        }
+      },
+      "4": {
+        "difference": 0.008950000000000014,
+        "ci95_low": 0.007574583333333332,
+        "ci95_high": 0.010350416666666746,
+        "window": {
+          "coverage": 0.5122733333333334,
+          "selective_risk": 0.4074036307167403,
+          "escalation_rate": 0.32952
+        },
+        "single_threshold": {
+          "coverage": 0.5362600000000001,
+          "selective_risk": 0.4269510141580388,
+          "escalation_rate": 0.47383333333333333
+        }
+      },
+      "5": {
+        "difference": 0.008341666666666692,
+        "ci95_low": 0.007050000000000001,
+        "ci95_high": 0.009541874999999894,
+        "window": {
+          "coverage": 0.45548666666666665,
+          "selective_risk": 0.5115586873242904,
+          "escalation_rate": 0.34936
+        },
+        "single_threshold": {
+          "coverage": 0.4847666666666666,
+          "selective_risk": 0.5320540613551041,
+          "escalation_rate": 0.5249
+        }
+      }
+    },
+    "same_cost_20": {
+      "0": {
+        "difference": -0.010000000000000009,
+        "ci95_low": -0.013378125000000024,
+        "ci95_high": -0.006125000000000047,
+        "window": {
+          "coverage": 0.8,
+          "selective_risk": 0.128125,
+          "escalation_rate": 0.2
+        },
+        "single_threshold": {
+          "coverage": 0.8,
+          "selective_risk": 0.138125,
+          "escalation_rate": 0.2
+        }
+      },
+      "1": {
+        "difference": -0.00805833333333339,
+        "ci95_low": -0.009074999999999944,
+        "ci95_high": -0.006782916666666589,
+        "window": {
+          "coverage": 0.8,
+          "selective_risk": 0.26984166666666665,
+          "escalation_rate": 0.2
+        },
+        "single_threshold": {
+          "coverage": 0.8,
+          "selective_risk": 0.2779,
+          "escalation_rate": 0.2
+        }
+      },
+      "2": {
+        "difference": -0.006991666666666729,
+        "ci95_low": -0.008016666666666672,
+        "ci95_high": -0.006066666666666665,
+        "window": {
+          "coverage": 0.8,
+          "selective_risk": 0.3604583333333334,
+          "escalation_rate": 0.2
+        },
+        "single_threshold": {
+          "coverage": 0.8,
+          "selective_risk": 0.36745,
+          "escalation_rate": 0.2
+        }
+      },
+      "3": {
+        "difference": -0.006133333333333324,
+        "ci95_low": -0.007225208333333369,
+        "ci95_high": -0.005325000000000024,
+        "window": {
+          "coverage": 0.8,
+          "selective_risk": 0.43534999999999996,
+          "escalation_rate": 0.2
+        },
+        "single_threshold": {
+          "coverage": 0.8,
+          "selective_risk": 0.44148333333333334,
+          "escalation_rate": 0.2
+        }
+      },
+      "4": {
+        "difference": -0.005466666666666731,
+        "ci95_low": -0.0063416666666665815,
+        "ci95_high": -0.004550000000000051,
+        "window": {
+          "coverage": 0.8,
+          "selective_risk": 0.5154916666666667,
+          "escalation_rate": 0.2
+        },
+        "single_threshold": {
+          "coverage": 0.8,
+          "selective_risk": 0.5209583333333333,
+          "escalation_rate": 0.2
+        }
+      },
+      "5": {
+        "difference": -0.004133333333333322,
+        "ci95_low": -0.004866666666666797,
+        "ci95_high": -0.003283333333333305,
+        "window": {
+          "coverage": 0.8,
+          "selective_risk": 0.6271416666666667,
+          "escalation_rate": 0.2
+        },
+        "single_threshold": {
+          "coverage": 0.8,
+          "selective_risk": 0.631275,
+          "escalation_rate": 0.2
+        }
+      }
+    },
+    "same_cost_30": {
+      "0": {
+        "difference": -0.0010000000000000009,
+        "ci95_low": -0.0033749999999999085,
+        "ci95_high": 0.0012499999999999734,
+        "window": {
+          "coverage": 0.8,
+          "selective_risk": 0.126375,
+          "escalation_rate": 0.3
+        },
+        "single_threshold": {
+          "coverage": 0.8,
+          "selective_risk": 0.127375,
+          "escalation_rate": 0.3
+        }
+      },
+      "1": {
+        "difference": -0.0026083333333333236,
+        "ci95_low": -0.0034168750000000635,
+        "ci95_high": -0.0017914583333333042,
+        "window": {
+          "coverage": 0.8,
+          "selective_risk": 0.2659416666666667,
+          "escalation_rate": 0.3
+        },
+        "single_threshold": {
+          "coverage": 0.8,
+          "selective_risk": 0.26855,
+          "escalation_rate": 0.3
+        }
+      },
+      "2": {
+        "difference": -0.00297499999999995,
+        "ci95_low": -0.003766875000000028,
+        "ci95_high": -0.0021831249999999833,
+        "window": {
+          "coverage": 0.8,
+          "selective_risk": 0.35561666666666664,
+          "escalation_rate": 0.3
+        },
+        "single_threshold": {
+          "coverage": 0.8,
+          "selective_risk": 0.35859166666666664,
+          "escalation_rate": 0.3
+        }
+      },
+      "3": {
+        "difference": -0.002191666666666703,
+        "ci95_low": -0.0029416666666667313,
+        "ci95_high": -0.0013916666666666771,
+        "window": {
+          "coverage": 0.8,
+          "selective_risk": 0.43155,
+          "escalation_rate": 0.3
+        },
+        "single_threshold": {
+          "coverage": 0.8,
+          "selective_risk": 0.43374166666666664,
+          "escalation_rate": 0.3
+        }
+      },
+      "4": {
+        "difference": -0.00255833333333344,
+        "ci95_low": -0.0032916666666666927,
+        "ci95_high": -0.0018416666666666304,
+        "window": {
+          "coverage": 0.8,
+          "selective_risk": 0.51135,
+          "escalation_rate": 0.3
+        },
+        "single_threshold": {
+          "coverage": 0.8,
+          "selective_risk": 0.5139083333333334,
+          "escalation_rate": 0.3
+        }
+      },
+      "5": {
+        "difference": -0.0017333333333333645,
+        "ci95_low": -0.002425208333333234,
+        "ci95_high": -0.001100000000000101,
+        "window": {
+          "coverage": 0.8,
+          "selective_risk": 0.624425,
+          "escalation_rate": 0.3
+        },
+        "single_threshold": {
+          "coverage": 0.8,
+          "selective_risk": 0.6261583333333333,
+          "escalation_rate": 0.3
+        }
+      }
+    }
+  }
+}

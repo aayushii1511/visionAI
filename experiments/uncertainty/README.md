@@ -1,13 +1,10 @@
 # experiments/uncertainty/
 
-**Goal:** Use the saved logits to compute confidence scores (MSP, temperature-scaled MSP) and to evaluate **cascade gating**:
-- single-threshold gating (accept / escalate)
-- window-based gating (accept / escalate / abstain)
+Checks on model outputs, using the calibration split.
 
-Both are evaluated on clean and CIFAR-100-C data, with thresholds (and the temperature) chosen on the clean **calibration split** only (5,000 images, fingerprint `422688e1127aead3`). Metrics: coverage, selective risk, escalation rate, abstention rate and computational cost.
+| Script | What it does |
+|--------|--------------|
+| `check_inference.py` | Loads a checkpoint and confirms it reproduces the recorded validation accuracy |
+| `fit_temperature.py` | Fits the temperature on the calibration split |
 
-Covers experiment-plan Phases 7–8. Addresses **RQ2–RQ4**.
-
-## Status
-
-Not started. It depends on the baseline, the second-stage model and the corruption evaluation.
+Cascade gating is in `experiments/cascade/`, and test and CIFAR-100-C evaluation in `experiments/corruptions/`. Results are in [docs/report.md](../../docs/report.md).

@@ -6,4 +6,4 @@ Generated experiment outputs such as metric tables (CSV/JSON), saved predictions
 - Planned layout: one subfolder per run, e.g. `results/<experiment_id>/` holding `config.yaml`, `metrics.json`, etc.
 - Every run here must have a matching entry in `research/research_log.md`.
 
-**No results exist yet.**
+Experiment scripts write to `experiments/**/outputs/` (also not committed). The committed result summaries are in `docs/results/`.

@@ -1,6 +1,6 @@
 # Architecture
 
-> **Status:** The data, model, training and utility code is implemented and tested. Calibration, uncertainty scores, cascade gating and evaluation are **planned** (described below as design intent).
+> **Status:** The library and experiment scripts described here are implemented.
 
 ## 1. Design Principles
 
@@ -19,12 +19,13 @@ src/visiontrust/
 ├── models/        build_model(...), build_resnet18(...) → torch.nn.Module (logits)  ✅
 ├── training/      train_one_epoch, evaluate, fit, checkpoints, metrics CSV           ✅
 ├── utils/         set_seed, load_config, resolve_device                             ✅
-├── uncertainty/   logits → confidence / uncertainty scores (MSP, ...)                ⏳ planned
-├── calibration/   temperature scaling (fit on calibration split, apply to test)     ⏳ planned
-└── evaluation/    metrics: ECE, Brier, coverage, selective risk, AUROC, ...         ⏳ planned
+├── uncertainty/   logits → softmax probabilities and MSP                            ✅
+├── calibration/   temperature scaling (fit on calibration split, apply to test)     ✅
+├── cascade/       single-threshold and window gates                                 ✅
+└── evaluation/    inference, ECE, Brier, AUROC, AURC, bootstrap intervals           ✅
 ```
 
-Dataset loading lives in its own `visiontrust/data/` subpackage. The CIFAR-100-C loader will be added there. Where the gating rules will live (`uncertainty/`, `evaluation/` or a new `cascade/` subpackage) is **[TO DECIDE]** when they are implemented.
+Dataset loading lives in its own `visiontrust/data/` subpackage. That includes the CIFAR-100-C loader (`corruptions.py`).
 
 **Why `src/` layout?** Code in `src/` can't be imported by accident from the project folder. You have to install it (`pip install -e .`). This catches packaging mistakes early and keeps imports consistent between scripts, notebooks and tests.
 
@@ -45,24 +46,21 @@ results/<experiment.name>_seed<seed>/
       config.yaml · train.log · metrics.csv · checkpoints/{last,best}.pt
 ```
 
-**Planned (evaluation and cascades):**
+**Evaluation and cascades:**
 
 ```
-checkpoint(s) of stage-1 and stage-2 models
-      │  evaluation script
-      ▼
-saved logits + labels: validation, calibration, clean test, CIFAR-100-C (corruption × severity)
-      │
-      ├──► calibration: fit T on calibration-split logits (fingerprint checked)
-      ├──► gating: choose thresholds on calibration-split logits, freeze, apply to test / CIFAR-100-C
-      ▼
-metrics (accuracy, ECE, Brier, coverage, selective risk, escalation, cost) ──► results/<experiment_id>/
+checkpoints of stage-1 and stage-2 models
       │
       ▼
-plots/<experiment_id>_*.png   +   entry in research/research_log.md
+experiments/cascade/run_gating.py          choose thresholds on the calibration split, check on validation
+      ▼
+experiments/corruptions/run_test_evaluation.py   apply frozen gates to clean test and CIFAR-100-C
+      ▼
+analyze_gating.py · summarize_secondary.py · figures/make_figures.py
+      ▼
+docs/results/ · docs/figures/ · docs/report.md
 ```
 
 ## 4. Testing Strategy
 
-- **Implemented:** 66 unit tests (see `tests/README.md`). They use fake or synthetic data, so no download is needed. They cover the train/validation/calibration split and its fingerprints, model shapes and parameter count, the training loop, checkpoints, resume, seeding, and a check that the training script never touches the calibration or test loaders.
-- **Planned:** unit tests for every metric and every gating rule with small hand-checked examples (e.g. known scores → known accept / escalate / abstain counts), cross-checked against reference implementations (e.g. scikit-learn) where they exist.
+Unit tests (see `tests/README.md`) use fake or synthetic data, so no download is needed. They cover the data split and its fingerprints, the model, training and resume, the metrics, temperature scaling, the gating rules and the CIFAR-100-C loader.

@@ -21,12 +21,12 @@ Two environments are used:
 
 Python 3.14 is also installed on the laptop, but the project uses **Python 3.12** (`.venv`). Always create or run the venv with 3.12.
 
-### Google Colab (to be recorded at the first full run)
+### Google Colab (used for training)
 
 | Item | Value |
 |------|-------|
-| GPU model | *pending* |
-| Python / PyTorch / torchvision / CUDA versions | *pending*: copy them from the first lines of `train.log` and from `!nvidia-smi` |
+| GPU model | Tesla T4 |
+| Python / PyTorch | 3.13.18 / 2.14.1+cu130 |
 
 ## 2. Local Installation (Windows PowerShell)
 

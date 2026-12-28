@@ -29,6 +29,18 @@ Non-experiment entries (decisions, setup, reading) can use `NOTE-<number>`.
 
 ## Entries
 
+### E10: Gating with temperature-scaled confidence
+
+- **Date:** 2026-12-28
+- **Experiment ID:** E10-temperature-gating
+- **Objective:** Run the secondary analysis of methodology 9.1: does temperature-scaled MSP change window versus single threshold?
+- **Configuration:** `experiments/corruptions/run_temperature_gating.py`; saved E04/E05 logits for both pairs; 1,000 bootstrap resamples, seed 2026. No models were run.
+- **Git commit / environment:** 2b57d69; Windows laptop CPU.
+- **Results:** T = 1.1455, 1.1371 (pair A) and 1.1406, 1.1753 (pair B). Every difference moved by less than 0.2 points; the same intervals include zero as without scaling. Values in `docs/results/temperature_pair_a.json` and `temperature_pair_b.json`.
+- **Observations:** The script's check that the unscaled values equal the E05 analysis passed for both pairs. A likely reason for the small effect is that temperatures near 1.15 change the confidence ranking little; this was not tested.
+- **Problems:** Run after the unscaled results were seen.
+- **Next steps:** Related-work search before any extension.
+
 ### E09: Secondary results for both pairs
 
 - **Date:** 2026-12-28

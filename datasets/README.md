@@ -67,7 +67,7 @@ Expected output: `True`.
 | Official download | Zenodo record https://zenodo.org/records/3555552, DOI `10.5281/zenodo.3555552` |
 | File | `CIFAR-100-C.tar`, 2.9 GB, md5 `11f0ed0f1191edbf9fa23466ae6021d3` |
 | License | Creative Commons Attribution 4.0 International (CC BY 4.0), as shown on the Zenodo record. Attribution: cite the paper above. (The code repository itself is Apache-2.0.) |
-| Status | ⏳ **Not downloaded.** The loader is **not implemented yet**. |
+| Status | Downloaded and evaluated. The loader is `src/visiontrust/data/corruptions.py`. |
 
 **Content, as described on the Zenodo record:** *"the first 10,000 images in each .npy are the test set images corrupted at severity 1, and the last 10,000 images are the test set images corrupted at severity five. labels.npy is the label file for all other image files."*
 
@@ -76,7 +76,7 @@ What this implies, to be **checked after download**:
 - Each `.npy` file presumably holds one corruption type with five consecutive blocks of 10,000 images (severities 1–5). The record does not state the number of images per file, the list of corruption types, the array shape or the dtype.
 - The name of the top-level folder inside the tar is **not stated**.
 
-**Manual download steps (when Phase 4 starts):**
+**Manual download steps:**
 1. Open the Zenodo record above and download `CIFAR-100-C.tar` (2.9 GB). Plan for roughly twice that in free disk space while extracting.
 2. Verify the checksum before extracting:
    ```powershell

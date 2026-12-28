@@ -2,6 +2,8 @@
 
 From the repository set-up to a finished research prototype and paper-style report for *Evaluating Uncertainty-Based Cascaded Image Classification Under Corruption Shift*. Each milestone should be **finished and checked** before the next one starts. Literature work (M1) runs alongside the engineering milestones.
 
+> **Historical planning document.** The table below shows the plan as written before the experiments, and its status column was not kept up to date. For what was actually done, see [report.md](report.md).
+
 Status key: ✅ done · 🔄 in progress / partly done · ⏳ not started
 
 | # | Milestone | Key deliverables | Done when… | Status |

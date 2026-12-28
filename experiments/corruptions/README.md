@@ -1,9 +1,12 @@
 # experiments/corruptions/
 
-**Goal:** Evaluate trained models on CIFAR-100-C across every corruption type and severity level (1–5): save logits, and measure accuracy, confidence and calibration.
+Evaluation on the clean test set and CIFAR-100-C (severities 1 to 5).
 
-Covers experiment-plan Phases 4–5. Addresses **RQ1** (and provides the logits for RQ2–RQ4).
+| Script | What it does |
+|--------|--------------|
+| `run_test_evaluation.py` | Runs both models on every condition and applies the frozen gates |
+| `analyze_gating.py` | Window versus single threshold, with bootstrap intervals |
+| `run_temperature_gating.py` | The same comparison with temperature-scaled confidence |
+| `summarize_secondary.py` | Writes the result summaries in `docs/results/` |
 
-## Status
-
-Not started. It depends on a finished baseline run and on the CIFAR-100-C download (manual, see `datasets/README.md`). The CIFAR-100-C loader is not implemented yet.
+Commands are in the [main README](../../README.md). Results are in [docs/report.md](../../docs/report.md).

@@ -8,7 +8,7 @@ Small helpers that other modules share.
 - **Config loading** (`config.py`): `load_config(path)` reads a YAML file from `configs/`.
 - **Device selection** (`device.py`): `resolve_device("auto" | "cpu" | "cuda")`.
 
-## Planned (not implemented)
+## Not implemented (not needed so far)
 
 - **Paths**: build file paths with `pathlib` relative to the project root, never hard-coded.
 - **Logging**: set up Python's `logging` module so library code logs messages instead of using `print`.

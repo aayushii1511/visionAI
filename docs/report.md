@@ -163,6 +163,23 @@ Window minus single threshold (points), frozen thresholds. These have **no inter
 
 With the model order reversed the pattern was the same: window ahead on clean images, about level at severity 1, behind from severity 2. On the 4 extra corruptions the window was ahead at severity 1 and behind from severity 2.
 
+### 3.7 Gating with temperature-scaled confidence
+
+Each model was given its own temperature, fitted on the calibration split (pair A: 1.1455 and 1.1371; pair B: 1.1406 and 1.1753), and the thresholds were fitted again. This was planned before the test results but run after the unscaled results were seen.
+
+Window minus single threshold (points) with temperature scaling, with 95% intervals:
+
+| Severity | A: frozen thresholds | B: frozen thresholds | A: equal use 20% | B: equal use 20% |
+|---|---|---|---|---|
+| 0 | -1.01 [-1.34, -0.62] | -0.80 [-1.21, -0.46] | -1.00 [-1.34, -0.61] | -0.70 [-1.06, -0.38] |
+| 1 | +0.17 [+0.04, +0.31] | -0.04 [-0.19, +0.10] | -0.81 [-0.91, -0.68] | -0.87 [-0.98, -0.74] |
+| 2 | +0.50 [+0.38, +0.64] | +0.56 [+0.43, +0.71] | -0.70 [-0.80, -0.61] | -0.77 [-0.87, -0.65] |
+| 3 | +0.68 [+0.56, +0.82] | +0.74 [+0.59, +0.87] | -0.61 [-0.72, -0.53] | -0.60 [-0.71, -0.51] |
+| 4 | +0.90 [+0.76, +1.04] | +0.74 [+0.60, +0.88] | -0.55 [-0.63, -0.46] | -0.56 [-0.65, -0.47] |
+| 5 | +0.83 [+0.71, +0.95] | +1.05 [+0.92, +1.19] | -0.41 [-0.49, -0.33] | -0.40 [-0.48, -0.32] |
+
+Temperature scaling did not change the conclusions. Each difference moved by less than 0.2 points from its unscaled value, and the same intervals include zero as before (also at 30% equal use). With frozen thresholds, the window still used model 2 much less and answered fewer images under corruption. Full values are in [results/](results/).
+
 ## 4. Discussion
 
 - **At equal cost, the window helped.** This matches the idea in Xia & Bouganis: the second model is most useful where the answer/abstain decision is close. Here it held for corrupted images too.
@@ -183,7 +200,7 @@ The models fit the training data almost perfectly (99.97% for seed 42) but reach
 - Equal-use thresholds need a batch of unlabelled images from the current condition.
 - Both stages cost the same here; a small first model and large second model may behave differently.
 
-**Planned but not done:** gating with temperature-scaled confidence; latency and FLOP measurements; a definition and measurement of "escalation aim".
+**Planned but not done:** latency and FLOP measurements; a definition and measurement of "escalation aim".
 
 ## 7. Reproducing the results
 
@@ -200,7 +217,7 @@ py -3.12 -m venv .venv
 1. Train each model on a GPU (for example Google Colab): `python experiments/baseline/train_resnet18.py --seed 42`, then seeds 43, 44 and 45.
 2. Download `CIFAR-100-C.tar` from Zenodo record 3555552 (MD5 `11f0ed0f1191edbf9fa23466ae6021d3`) and unpack it to `datasets/raw/CIFAR-100-C`.
 3. For each pair, run in order: `experiments/cascade/run_gating.py`, `experiments/corruptions/run_test_evaluation.py`, `experiments/corruptions/analyze_gating.py`. Use `--stage1` and `--stage2` for the checkpoints; give pair B its own output folders (the summary and figure scripts expect `E05_test_evaluation` and `E05_pair_b` under `experiments/corruptions/outputs/`). `run_gating.py` requires each checkpoint's SHA-256 to be listed in `research/research_log.md`.
-4. Run `experiments/corruptions/summarize_secondary.py` and `experiments/figures/make_figures.py`.
+4. Run `experiments/corruptions/summarize_secondary.py`, `experiments/corruptions/run_temperature_gating.py` and `experiments/figures/make_figures.py`.
 
 Trained checkpoints are not in the repository, so retrained models will give close but not identical numbers. Summary results are in [results/](results/), and every run is recorded in [research_log.md](../research/research_log.md).
 

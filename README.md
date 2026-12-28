@@ -37,7 +37,7 @@ Data: CIFAR-100 split into 40,000 training, 5,000 validation, 5,000 calibration 
 
 ## Limitations
 
-One architecture and dataset family at 32×32 pixels, synthetic corruptions, and both model pairs share the same test images. Training accuracy is about 100% (logged for three of the four models) but validation accuracy is about 75%. Latency and FLOPs were not measured, and gating with temperature-scaled confidence was not run.
+One architecture and dataset family at 32×32 pixels, synthetic corruptions, and both model pairs share the same test images. Training accuracy is about 100% (logged for three of the four models) but validation accuracy is about 75%. Latency and FLOPs were not measured. Temperature-scaled confidence gave the same conclusions.
 
 ## Installation
 
@@ -84,6 +84,7 @@ python experiments/corruptions/analyze_gating.py --results-dir experiments/corru
 
 ```powershell
 python experiments/corruptions/summarize_secondary.py
+python experiments/corruptions/run_temperature_gating.py
 python experiments/figures/make_figures.py
 ```
 

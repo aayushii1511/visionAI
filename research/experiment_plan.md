@@ -1,6 +1,6 @@
 # Experiment Plan
 
-> **Status:** Phase 1 partly done (local CPU environment). The Phase 2 code is implemented and smoke-tested, but **no full training run has been done**. No experimental results exist.
+> **Historical planning document.** This is the plan as written before training; its status fields were not kept up to date. For what was actually done, see [the report](../docs/report.md) and [research_log.md](research_log.md).
 >
 > **Rule:** Success criteria describe *what must be produced and checked*, never *what numbers we expect*. Do not write down predicted results.
 

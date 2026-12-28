@@ -70,9 +70,9 @@ The augmentation and normalisation rows were not part of the explicit scope deci
 |-------|------|--------|----------------|-------------|--------|
 | Train | 40,000 | Official training set | Gradient-based training | `78ce313d80205269` | ✅ Implemented |
 | Validation | 5,000 | Official training set | Best-checkpoint selection (`best.pt`) | `54dfa5a1851a7a2a` | ✅ Implemented |
-| Calibration | 5,000 | Official training set | Temperature scaling and gate-threshold selection | `422688e1127aead3` | ✅ Split implemented; its uses are planned |
+| Calibration | 5,000 | Official training set | Temperature scaling and gate-threshold selection | `422688e1127aead3` | ✅ Implemented and used |
 | Clean test | 10,000 | Official test set | **Final reporting only** | — | ✅ Never used in training |
-| CIFAR-100-C | 10,000 per corruption × severity | Corrupted official test set | **Final reporting only** | — | ⏳ Not implemented |
+| CIFAR-100-C | 10,000 per corruption × severity | Corrupted official test set | **Final reporting only** | — | ✅ Evaluated |
 
 **How the split is made (two seeded steps, `src/visiontrust/data/cifar.py`):**
 1. **Validation:** the 50,000 training indices are permuted with a dedicated generator seeded with `data.split_seed` (42). The first 5,000 become validation, and the other 45,000 form the training pool. This is exactly the original split, so the validation indices and their fingerprint are unchanged.
@@ -212,10 +212,12 @@ All metrics are reported for the clean test set ("severity 0") and for each CIFA
 - **Image resolution:** results on 32×32 CIFAR images may not carry over to high-resolution images.
 - **Synthetic corruptions:** CIFAR-100-C corruptions are synthetic and may not represent natural distribution shift.
 - **Smaller training set:** training uses 40,000 images, because 5,000 are held out for calibration (§4.1). Keep this in mind when comparing accuracy with published numbers.
-- **Single seed:** the initial run uses one seed (42), so conclusions about small differences are not possible until more seeds are run.
-- **Unverified gating definitions:** the gating rules (§6) are working definitions until checked against the replicated work.
+- **Few training runs:** two model pairs (seeds 42/43 and 44/45), evaluated on the same test images.
+- **Adapted gating rules:** the rules in §6 are adapted from Xia & Bouganis (2023) to a setting where both gates may abstain, so this is not an exact replication.
 - **Limited compute:** the student budget limits the number of seeds, second-stage models and any tuning.
 - **Hardware-dependent timing:** timing results depend on the hardware and software stack.
+
+**Status at the end of the experiments:** latency and FLOP measurements and "escalation aim" were not done. Temperature-scaled gating was run after the unscaled results. Reverse order was run; other coverage and escalation levels were explored only through the equal-use analysis (20% and 30%). The sections above are kept as planned.
 
 ## Revision History
 

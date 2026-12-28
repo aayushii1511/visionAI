@@ -29,6 +29,29 @@ Non-experiment entries (decisions, setup, reading) can use `NOTE-<number>`.
 
 ## Entries
 
+### E08: Replication with the second model pair
+
+- **Date:** 2026-12-28
+- **Experiment ID:** E08-pair-b (JSON files inside carry the pair A experiment IDs)
+- **Objective:** Test the predictions of methodology 9.2.
+- **Configuration:** E04 and E05 scripts with stage 1 = seed 44, stage 2 = seed 45; outputs in `E04_pair_b` and `E05_pair_b`.
+- **Git commit:** d4b0676 (predictions committed before the run).
+- **Results:** window minus single threshold, selective-risk points [95% interval].
+
+| Severity | Frozen thresholds | Equal use 20% | Equal use 30% |
+|---|---|---|---|
+| 0 | -0.90 [-1.25, -0.55] | -0.86 [-1.19, -0.50] | -0.17 [-0.40, +0.03] |
+| 1 | +0.05 [-0.08, +0.20] | -0.88 [-1.00, -0.76] | -0.33 [-0.40, -0.25] |
+| 2 | +0.55 [+0.42, +0.70] | -0.80 [-0.90, -0.70] | -0.32 [-0.41, -0.26] |
+| 3 | +0.76 [+0.62, +0.90] | -0.67 [-0.75, -0.56] | -0.29 [-0.38, -0.21] |
+| 4 | +0.82 [+0.69, +0.96] | -0.54 [-0.63, -0.45] | -0.27 [-0.34, -0.19] |
+| 5 | +1.07 [+0.95, +1.20] | -0.34 [-0.42, -0.26] | -0.21 [-0.29, -0.15] |
+
+  Model-2 use with frozen thresholds, window / single: 21/20, 26/31, 29/37, 30/40, 32/44, 34/49 %.
+- **Observations:** 16 of 17 predictions replicated. The exception is frozen thresholds at severity 1, where the difference has the predicted sign but its interval includes zero.
+- **Problems:** Same test images, architecture and dataset as pair A. The equal-use settings need a batch of unlabeled images from the current condition.
+- **Next steps:** Figures, then the report.
+
 ### E07: Fourth ResNet-18 (seed 45)
 
 - **Date:** 2026-12-28

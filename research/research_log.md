@@ -29,6 +29,18 @@ Non-experiment entries (decisions, setup, reading) can use `NOTE-<number>`.
 
 ## Entries
 
+### E09: Secondary results for both pairs
+
+- **Date:** 2026-12-28
+- **Experiment ID:** E09-secondary (summary of saved E05 and E05_pair_b outputs; no new model runs)
+- **Objective:** Report the secondary measures listed in methodology 9.1.
+- **Configuration:** `experiments/corruptions/summarize_secondary.py`; results in `docs/results/secondary_pair_a.json` and `secondary_pair_b.json`.
+- **Git commit:** 3a7fe25.
+- **Results:** Temperature scaling lowered ECE at every severity with little change in error-detection AUROC. Averaging both models had the best ECE, Brier and AURC at every severity; it also had the best AUROC except in pair B at severities 0 and 4, where one single model was slightly higher. Reverse order: window ahead on clean, about level at severity 1, behind from severity 2. Extra corruptions: window ahead at severity 1, behind from severity 2.
+- **Observations:** No intervals were computed for reverse order or the extra corruptions.
+- **Problems:** Gating with temperature-scaled confidence, planned in 9.1, was not run.
+- **Next steps:** Report and README.
+
 ### E08: Replication with the second model pair
 
 - **Date:** 2026-12-28

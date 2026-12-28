@@ -2,158 +2,105 @@
 
 **Evaluating Uncertainty-Based Cascaded Image Classification Under Corruption Shift**
 
-> **Status: Baseline training pipeline implemented.** CIFAR-100 data loading, a CIFAR-adapted ResNet-18 and the training pipeline (checkpointing, resume, CSV metrics) are implemented and unit-tested. **No full training run has been done and no experimental results exist yet.** CIFAR-100-C loading, calibration, cascade gating and evaluation are not implemented. Nothing in this repository should be read as a finding.
+A two-model cascade saves computation by asking a second model for help only on some images. This project compares two ways of choosing those images, a **single confidence threshold** and a **window** around the answer/abstain boundary ([Xia & Bouganis, ICCV 2023](https://doi.org/10.1109/ICCV51070.2023.01593)), on clean CIFAR-100 and corrupted CIFAR-100-C images. It is a replication-and-extension study, not a new method.
 
----
+**[Read the full report](docs/report.md)**
 
-## 1. Overview
+## Main findings
 
-VisionTrust AI is an academic research project. It is a **replication-and-extension empirical study** of **uncertainty-based cascaded image classification**:
+- **With equal use of the second model**, the window made fewer errors at every severity, in two independent model pairs. The gain was small (about 0.2 to 1.1 points).
+- **With thresholds fixed on clean data**, the window was better on clean images, about level at severity 1, and worse from severity 2 upwards, where it also used the second model much less.
+- **Neither rule kept its 80% coverage** on corrupted images. At severity 5, fewer than 52% were answered and over half of those answers were wrong.
 
-1. A first-stage classifier makes a prediction and reports its confidence.
-2. A **gate** uses that confidence to **accept** the prediction, **escalate** the image to a stronger second-stage model, or **abstain** (give no prediction).
-3. The gates are tuned on clean data, and the study measures how they behave under **corruption shift**, i.e. images corrupted by noise, blur, weather or compression (CIFAR-100-C).
+Window minus single threshold, in percentage points of error at 80% coverage. **Negative means the window is better.** Severity 0 is clean.
 
-The study compares **single-threshold gating** (accept / escalate) with **window-based gating** (accept / escalate / abstain). It does **not** claim that either gating mechanism is a new algorithm.
+| Severity | Fixed thresholds, pair A | Fixed thresholds, pair B | Equal use (20%), pair A | Equal use (20%), pair B |
+|---|---|---|---|---|
+| 0 | -1.11 | -0.90 | -1.09 | -0.86 |
+| 1 | +0.15 | +0.05 | -0.78 | -0.88 |
+| 2 | +0.51 | +0.55 | -0.75 | -0.80 |
+| 3 | +0.72 | +0.76 | -0.64 | -0.67 |
+| 4 | +0.88 | +0.82 | -0.59 | -0.54 |
+| 5 | +0.86 | +1.07 | -0.39 | -0.34 |
 
-## 2. Research Motivation
+Equal use was analysed after the first results for pair A (exploratory), and predicted in advance for pair B. Intervals are in the [report](docs/report.md).
 
-Running a large model on every image is expensive. A cascade saves compute by escalating only uncertain images. This works only if the first model's confidence is a reliable signal. Deep classifiers are often confident even when wrong, and this tends to get worse when test images differ from the training images. A gate tuned on clean images may therefore accept too many wrong predictions, or escalate and abstain far more often than planned, exactly when the input is corrupted.
+![Window minus single threshold](docs/figures/window_minus_single.png)
 
-## 3. Problem Statement
+## How it works
 
-When the confidence-based gates of a two-stage cascade are tuned on clean data:
+1. Model 1 (CIFAR ResNet-18) predicts and reports its confidence (largest softmax probability).
+2. The gate decides whether model 2 (same design, different seed) also runs. If it does, their probabilities are averaged.
+3. The system answers if the final confidence is high enough, otherwise it abstains.
 
-- How do accuracy, confidence and calibration change under corruption shift?
-- How well does confidence separate correct from incorrect predictions under shift?
-- How do window-based and single-threshold gating compare in selective risk, coverage, escalation rate and computational cost?
-- Do clean-tuned thresholds stay suitable as corruption severity increases?
+Data: CIFAR-100 split into 40,000 training, 5,000 validation, 5,000 calibration and 10,000 test images. Thresholds come from the calibration split only.
 
-> **Novelty has not been established.** The work being replicated must be identified and cited, and the literature review is still in progress (see [research/literature_review.md](research/literature_review.md)).
+## Limitations
 
-## 4. Research Questions (preliminary)
+One architecture and dataset family at 32×32 pixels, synthetic corruptions, and both model pairs share the same test images. Training accuracy is about 100% (logged for three of the four models) but validation accuracy is about 75%. Latency and FLOPs were not measured, and gating with temperature-scaled confidence was not run.
 
-| ID | Question |
-|----|----------|
-| RQ1 | How does corruption shift (CIFAR-100-C, severities 1–5) affect the accuracy, confidence and calibration of a CIFAR-100 classifier? |
-| RQ2 | How well do confidence scores (MSP, temperature-scaled MSP) separate correct from incorrect predictions under corruption shift? |
-| RQ3 | How do window-based gating (accept / escalate / abstain) and single-threshold gating compare in selective risk, coverage, escalation rate and computational cost on clean and corrupted data? |
-| RQ4 | Do gating thresholds chosen on clean calibration data remain suitable under corruption shift? |
+## Installation
 
-Details and hypotheses: [research/research_questions.md](research/research_questions.md).
-
-## 5. Experimental Setup
-
-| Component | Choice | Status |
-|-----------|--------|--------|
-| Framework | PyTorch / torchvision | ✅ Confirmed |
-| Training / clean evaluation data | CIFAR-100: 40k train / 5k validation (checkpoint selection) / 5k calibration (temperature, thresholds) / 10k test (reporting only) | ✅ Confirmed, implemented |
-| Corruption benchmark | CIFAR-100-C, severities 1–5, evaluation only | ✅ Confirmed, not implemented |
-| First-stage model | ResNet-18 with CIFAR stem (3×3 conv, stride 1, no max-pool), from scratch | ✅ Confirmed, implemented |
-| Second-stage model | To be decided | ⏳ |
-| Baseline recipe | 100 epochs, batch 128, SGD (lr 0.1, momentum 0.9, weight decay 5e-4), cosine schedule, seed 42, deterministic | ✅ Confirmed, implemented |
-| Gating rules | Single-threshold vs. window-based, thresholds tuned on the clean calibration split | ✅ Confirmed scope, not implemented |
-
-### Evaluation metrics
-
-- **Classification:** accuracy (per model and for the cascade)
-- **Confidence and calibration:** mean confidence, Expected Calibration Error (15 bins, provisional), Brier score, reliability diagrams
-- **Selective prediction:** coverage, selective risk, risk–coverage curves
-- **Cascade:** escalation rate, abstention rate, escalation aim (definition pending)
-- **Cost:** parameters, latency, throughput, expected cost per image
-
-Full definitions: [research/methodology.md](research/methodology.md).
-
-## 6. Planned Workflow
-
-1. Verify the environment (local CPU ✅, Colab GPU ⏳)
-2. Train the ResNet-18 baseline on CIFAR-100
-3. Evaluate on the clean test set and save logits
-4. Evaluate on CIFAR-100-C (all corruption types and severities) and save logits
-5. Measure calibration, before and after temperature scaling
-6. Train the second-stage model with the same recipe
-7. Evaluate single-threshold and window-based gating from the saved logits
-8. Measure computational cost
-9. Analyse the results and write a paper-style report
-
-The detailed plan is in [research/experiment_plan.md](research/experiment_plan.md) and the milestones are in [docs/development_roadmap.md](docs/development_roadmap.md).
-
-## 7. Repository Structure
-
-```
-.
-├── README.md                 Project overview (this file)
-├── requirements.txt          Python dependencies (PyTorch installed separately)
-├── pyproject.toml            Package metadata so `visiontrust` is importable
-├── .gitignore                Files Git should never track
-├── .env.example              Note: no environment variables are used yet
-├── configs/                  YAML experiment configurations
-├── datasets/                 Local data (raw/ and processed/ are NOT committed)
-├── notebooks/                Exploratory Jupyter notebooks
-├── src/visiontrust/          Reusable library code
-│   ├── data/                 CIFAR-100 loaders (seeded 40k/5k/5k train/val/calibration split)
-│   ├── models/               Model builders (ResNet-18, CIFAR stem)
-│   ├── training/             Training loop, checkpoints, metrics CSV
-│   ├── uncertainty/          Confidence / uncertainty scores (not implemented)
-│   ├── calibration/          Temperature scaling (not implemented)
-│   ├── evaluation/           Metrics (not implemented)
-│   └── utils/                Seeding, config loading, device selection
-├── experiments/              Experiment scripts, grouped by study
-│   ├── baseline/             Data inspection and training scripts
-│   ├── corruptions/          CIFAR-100-C evaluation (not started)
-│   └── uncertainty/          Calibration and cascade gating (not started)
-├── tests/                    Automated tests (pytest)
-├── results/                  Generated metrics, checkpoints, logs (not committed)
-├── plots/                    Generated figures (not committed)
-├── research/                 Research questions, literature, methodology, log
-└── docs/                     Setup, architecture, roadmap
-```
-
-## 8. Installation
-
-**Local machine (Windows, CPU only).** Used for development, unit tests and smoke tests. Verified with Python 3.12.10, PyTorch 2.15.0+cpu and torchvision 0.29.2+cpu in `.venv`:
+Windows PowerShell, from the repository root (tested with Python 3.12, CPU only):
 
 ```powershell
-py -3.12 -m venv .venv            # use Python 3.12 explicitly
+py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install torch torchvision     # CPU build; for a local NVIDIA GPU use the command from pytorch.org
+pip install torch torchvision
 pip install -r requirements.txt
 pip install -e .
-python -m pytest tests -q         # 66 tests, no dataset download needed
+python -m pytest tests -q
 ```
 
-**Google Colab (GPU).** Used for full training. PyTorch is preinstalled there, so only `pip install -e .` is needed. See [experiments/baseline/README.md](experiments/baseline/README.md) for the exact Colab commands.
+The tests need no dataset download.
 
-More details: [docs/setup.md](docs/setup.md).
+## Reproducing the experiments
 
-## Quick start
+**1. Train the four models** (GPU needed; Google Colab's free T4 works):
+
+```
+python experiments/baseline/train_resnet18.py --seed 42
+```
+
+Repeat with seeds 43, 44 and 45. See [experiments/baseline/README.md](experiments/baseline/README.md). Record each `best.pt` SHA-256 in [research/research_log.md](research/research_log.md), because the gating script refuses checkpoints that are not listed there.
+
+**2. Get CIFAR-100-C.** Download `CIFAR-100-C.tar` from [Zenodo](https://zenodo.org/records/3555552) (MD5 `11f0ed0f1191edbf9fa23466ae6021d3`) and unpack it to `datasets/raw/CIFAR-100-C`.
+
+**3. Evaluate both pairs** (replace the four checkpoint paths with yours). This runs on a CPU but takes several hours per pair.
 
 ```powershell
-.\.venv\Scripts\python.exe experiments\baseline\inspect_cifar100_data.py            # download CIFAR-100, show one batch
-.\.venv\Scripts\python.exe experiments\baseline\train_resnet18.py --synthetic --epochs 2   # training smoke test
+# Pair A (seeds 42, 43)
+python experiments/cascade/run_gating.py --stage1 seed42.pt --stage2 seed43.pt
+python experiments/corruptions/run_test_evaluation.py --stage1 seed42.pt --stage2 seed43.pt
+python experiments/corruptions/analyze_gating.py
+
+# Pair B (seeds 44, 45)
+python experiments/cascade/run_gating.py --stage1 seed44.pt --stage2 seed45.pt --output-dir experiments/cascade/outputs/E04_pair_b
+python experiments/corruptions/run_test_evaluation.py --stage1 seed44.pt --stage2 seed45.pt --e04-dir experiments/cascade/outputs/E04_pair_b --output-dir experiments/corruptions/outputs/E05_pair_b
+python experiments/corruptions/analyze_gating.py --results-dir experiments/corruptions/outputs/E05_pair_b
 ```
 
-## 9. Current Project Status
+**4. Summaries and figures:**
 
-| Area | Status |
-|------|--------|
-| Repository structure | ✅ Created |
-| Research documentation | ✅ Scope confirmed (2026-12-13); literature review not started |
-| Environment setup | ✅ Local CPU environment verified; Colab GPU pending |
-| Data loading (CIFAR-100, 40k/5k/5k train/validation/calibration split) | ✅ Implemented, 34 tests |
-| Baseline model (ResNet-18, CIFAR stem) | ✅ Implemented, 10 tests |
-| Training pipeline | ✅ Implemented, 22 tests (incl. calibration/test isolation); smoke-tested on CPU |
-| Full baseline training run | ⏳ Not started |
-| Test-set evaluation | ⏳ Not implemented |
-| CIFAR-100-C loading and evaluation | ⏳ Not implemented (dataset not downloaded) |
-| Calibration (ECE, Brier, temperature scaling) | ⏳ Not implemented |
-| Second-stage model | ⏳ Not decided |
-| Cascade gating (single-threshold, window-based) | ⏳ Not implemented |
-| Results | ❌ None. No experiments have been run |
+```powershell
+python experiments/corruptions/summarize_secondary.py
+python experiments/figures/make_figures.py
+```
 
-## 10. Research Integrity
+The scripts do not overwrite existing results. Checkpoints are not included in the repository, so retrained models will give close but not identical numbers.
 
-- No results are reported until they are produced by code in this repository and logged in [research/research_log.md](research/research_log.md).
-- Each data split has one job: training (40k), checkpoint selection (validation, 5k), temperature and thresholds (calibration, 5k). The test set and CIFAR-100-C are used for final reporting only. No model, temperature or threshold is ever tuned on them.
-- No novelty claims are made before the literature review is finished. The gating mechanisms are studied, not invented here.
-- Every citation must be checked against the original paper.
+## Repository layout
+
+| Folder | Contents |
+|---|---|
+| `src/visiontrust/` | Data, model, training, calibration, gating and metric code |
+| `experiments/` | Scripts that run each stage |
+| `tests/` | Automated tests |
+| `docs/` | Report, figures and result summaries |
+| `research/` | Literature review, methodology and research log |
+
+## Research records
+
+- [Literature review](research/literature_review.md)
+- [Methodology](research/methodology.md), including plans and predictions written before the results they cover
+- [Research log](research/research_log.md), with every run

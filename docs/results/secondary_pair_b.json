@@ -1,0 +1,1150 @@
+{
+  "main": {
+    "0": {
+      "predictors": {
+        "model1": {
+          "accuracy": 0.7468,
+          "mean_confidence": 0.8112948200765602,
+          "ece": 0.06545718485597792,
+          "brier": 0.3544748745376943,
+          "error_auroc": 0.875321487530578,
+          "aurc": 0.07236805685686197
+        },
+        "model1_temperature_scaled": {
+          "accuracy": 0.7468,
+          "mean_confidence": 0.775072876910317,
+          "ece": 0.03895938059638187,
+          "brier": 0.3501892731120341,
+          "error_auroc": 0.8730103629091285,
+          "aurc": 0.07318482764893176
+        },
+        "model2": {
+          "accuracy": 0.7511,
+          "mean_confidence": 0.8168515902190919,
+          "ece": 0.06813642210486778,
+          "brier": 0.35466422732872177,
+          "error_auroc": 0.8662197011277795,
+          "aurc": 0.07287060607873241
+        },
+        "ensemble": {
+          "accuracy": 0.7708,
+          "mean_confidence": 0.7885322345694985,
+          "ece": 0.0255597063520961,
+          "brier": 0.32259353513562083,
+          "error_auroc": 0.8732141579519839,
+          "aurc": 0.06283037463919665
+        }
+      },
+      "forward": {
+        "stage1_only": {
+          "coverage": 0.8045,
+          "abstention_rate": 0.1955,
+          "selective_risk": 0.14742075823492853,
+          "escalation_rate": 0.0,
+          "models_per_image": 1.0,
+          "risk_at_80": 0.14575000000000005
+        },
+        "single_threshold": {
+          "coverage": 0.8081,
+          "abstention_rate": 0.19189999999999996,
+          "selective_risk": 0.14428907313451306,
+          "escalation_rate": 0.1955,
+          "models_per_image": 1.1955,
+          "risk_at_80": 0.14075000000000004
+        },
+        "window": {
+          "coverage": 0.7975,
+          "abstention_rate": 0.2025,
+          "selective_risk": 0.130282131661442,
+          "escalation_rate": 0.2051,
+          "models_per_image": 1.2051,
+          "risk_at_80": 0.13175000000000003
+        },
+        "always_both": {
+          "coverage": 0.8019,
+          "abstention_rate": 0.19810000000000005,
+          "selective_risk": 0.1276967202893129,
+          "escalation_rate": 1.0,
+          "models_per_image": 2.0,
+          "risk_at_80": 0.12687499999999996
+        }
+      },
+      "reverse": {
+        "stage1_only": {
+          "coverage": 0.7984,
+          "abstention_rate": 0.2016,
+          "selective_risk": 0.1469188376753507,
+          "escalation_rate": 0.0,
+          "models_per_image": 1.0,
+          "risk_at_80": 0.14749999999999996
+        },
+        "single_threshold": {
+          "coverage": 0.7995,
+          "abstention_rate": 0.2005,
+          "selective_risk": 0.13971232020012508,
+          "escalation_rate": 0.2016,
+          "models_per_image": 1.2016,
+          "risk_at_80": 0.13987499999999997
+        },
+        "window": {
+          "coverage": 0.7971,
+          "abstention_rate": 0.20289999999999997,
+          "selective_risk": 0.1312256931376239,
+          "escalation_rate": 0.2035,
+          "models_per_image": 1.2035,
+          "risk_at_80": 0.13249999999999995
+        },
+        "always_both": {
+          "coverage": 0.8019,
+          "abstention_rate": 0.19810000000000005,
+          "selective_risk": 0.1276967202893129,
+          "escalation_rate": 1.0,
+          "models_per_image": 2.0,
+          "risk_at_80": 0.12687499999999996
+        }
+      }
+    },
+    "1": {
+      "predictors": {
+        "model1": {
+          "accuracy": 0.6199666666666667,
+          "mean_confidence": 0.7219954406255524,
+          "ece": 0.10314762913479662,
+          "brier": 0.5212358712799264,
+          "error_auroc": 0.8350483433416803,
+          "aurc": 0.1750795267161007
+        },
+        "model1_temperature_scaled": {
+          "accuracy": 0.6199666666666667,
+          "mean_confidence": 0.6749703877743333,
+          "ece": 0.06644894117718286,
+          "brier": 0.5112422844633788,
+          "error_auroc": 0.8332558969191215,
+          "aurc": 0.1759535172026236
+        },
+        "model2": {
+          "accuracy": 0.62486,
+          "mean_confidence": 0.7343421507795198,
+          "ece": 0.11087148837527372,
+          "brier": 0.5206373576493264,
+          "error_auroc": 0.8324679966975973,
+          "aurc": 0.17143023083380218
+        },
+        "ensemble": {
+          "accuracy": 0.6452733333333334,
+          "mean_confidence": 0.6940317721760868,
+          "ece": 0.05425137749468439,
+          "brier": 0.47931631375036027,
+          "error_auroc": 0.840865149602151,
+          "aurc": 0.15581925866190768
+        }
+      },
+      "forward": {
+        "stage1_only": {
+          "coverage": 0.6896266666666667,
+          "abstention_rate": 0.31037333333333333,
+          "selective_risk": 0.2402610315229163,
+          "escalation_rate": 0.0,
+          "models_per_image": 1.0,
+          "risk_at_80": 0.28620833333333334
+        },
+        "single_threshold": {
+          "coverage": 0.69542,
+          "abstention_rate": 0.30457999999999996,
+          "selective_risk": 0.23367478946870474,
+          "escalation_rate": 0.31037333333333333,
+          "models_per_image": 1.3103733333333334,
+          "risk_at_80": 0.268825
+        },
+        "window": {
+          "coverage": 0.67576,
+          "abstention_rate": 0.32424,
+          "selective_risk": 0.2122075254282145,
+          "escalation_rate": 0.26097333333333333,
+          "models_per_image": 1.2609733333333333,
+          "risk_at_80": 0.26932500000000004
+        },
+        "always_both": {
+          "coverage": 0.6798666666666667,
+          "abstention_rate": 0.3201333333333333,
+          "selective_risk": 0.2057980056926362,
+          "escalation_rate": 1.0,
+          "models_per_image": 2.0,
+          "risk_at_80": 0.2586333333333333
+        }
+      },
+      "reverse": {
+        "stage1_only": {
+          "coverage": 0.6882933333333334,
+          "abstention_rate": 0.3117066666666667,
+          "selective_risk": 0.23385000158110594,
+          "escalation_rate": 0.0,
+          "models_per_image": 1.0,
+          "risk_at_80": 0.28182500000000005
+        },
+        "single_threshold": {
+          "coverage": 0.6869666666666667,
+          "abstention_rate": 0.31303333333333333,
+          "selective_risk": 0.2262610577409383,
+          "escalation_rate": 0.3117066666666667,
+          "models_per_image": 1.3117066666666666,
+          "risk_at_80": 0.2673
+        },
+        "window": {
+          "coverage": 0.6804333333333333,
+          "abstention_rate": 0.31956666666666667,
+          "selective_risk": 0.21240837452903838,
+          "escalation_rate": 0.2564866666666667,
+          "models_per_image": 1.2564866666666668,
+          "risk_at_80": 0.26710833333333334
+        },
+        "always_both": {
+          "coverage": 0.6798666666666667,
+          "abstention_rate": 0.3201333333333333,
+          "selective_risk": 0.2057980056926362,
+          "escalation_rate": 1.0,
+          "models_per_image": 2.0,
+          "risk_at_80": 0.2586333333333333
+        }
+      }
+    },
+    "2": {
+      "predictors": {
+        "model1": {
+          "accuracy": 0.5404,
+          "mean_confidence": 0.6772219016781883,
+          "ece": 0.13796783137831153,
+          "brier": 0.6272644582248492,
+          "error_auroc": 0.8092249786974883,
+          "aurc": 0.25088955673370866
+        },
+        "model1_temperature_scaled": {
+          "accuracy": 0.5404,
+          "mean_confidence": 0.6254788276866793,
+          "ece": 0.09436914397603242,
+          "brier": 0.6124472083435669,
+          "error_auroc": 0.8075593931288528,
+          "aurc": 0.25184618682580123
+        },
+        "model2": {
+          "accuracy": 0.5484133333333333,
+          "mean_confidence": 0.6895041304730345,
+          "ece": 0.141735824555682,
+          "brier": 0.6188957813697523,
+          "error_auroc": 0.8142448035990079,
+          "aurc": 0.23938559292885703
+        },
+        "ensemble": {
+          "accuracy": 0.5671733333333333,
+          "mean_confidence": 0.6446249053112942,
+          "ece": 0.08069323317502475,
+          "brier": 0.576445157373494,
+          "error_auroc": 0.8197489527749481,
+          "aurc": 0.22404156063350006
+        }
+      },
+      "forward": {
+        "stage1_only": {
+          "coverage": 0.6316,
+          "abstention_rate": 0.3684,
+          "selective_risk": 0.3084932855372026,
+          "escalation_rate": 0.0,
+          "models_per_image": 1.0,
+          "risk_at_80": 0.37685833333333335
+        },
+        "single_threshold": {
+          "coverage": 0.6355933333333332,
+          "abstention_rate": 0.36440666666666666,
+          "selective_risk": 0.29843671861633186,
+          "escalation_rate": 0.3684,
+          "models_per_image": 1.3684,
+          "risk_at_80": 0.35412499999999997
+        },
+        "window": {
+          "coverage": 0.6110466666666666,
+          "abstention_rate": 0.3889533333333333,
+          "selective_risk": 0.27326463671694906,
+          "escalation_rate": 0.28666,
+          "models_per_image": 1.2866600000000001,
+          "risk_at_80": 0.35962500000000003
+        },
+        "always_both": {
+          "coverage": 0.6149933333333333,
+          "abstention_rate": 0.38500666666666666,
+          "selective_risk": 0.2651369378454705,
+          "escalation_rate": 1.0,
+          "models_per_image": 2.0,
+          "risk_at_80": 0.3454416666666667
+        }
+      },
+      "reverse": {
+        "stage1_only": {
+          "coverage": 0.6271533333333333,
+          "abstention_rate": 0.37284666666666666,
+          "selective_risk": 0.29348062084663556,
+          "escalation_rate": 0.0,
+          "models_per_image": 1.0,
+          "risk_at_80": 0.3664833333333333
+        },
+        "single_threshold": {
+          "coverage": 0.6259066666666667,
+          "abstention_rate": 0.37409333333333333,
+          "selective_risk": 0.2858704259161062,
+          "escalation_rate": 0.37284666666666666,
+          "models_per_image": 1.3728466666666668,
+          "risk_at_80": 0.35058333333333336
+        },
+        "window": {
+          "coverage": 0.6150933333333334,
+          "abstention_rate": 0.3849066666666667,
+          "selective_risk": 0.2694532916143466,
+          "escalation_rate": 0.2812866666666667,
+          "models_per_image": 1.2812866666666667,
+          "risk_at_80": 0.3550083333333333
+        },
+        "always_both": {
+          "coverage": 0.6149933333333333,
+          "abstention_rate": 0.38500666666666666,
+          "selective_risk": 0.2651369378454705,
+          "escalation_rate": 1.0,
+          "models_per_image": 2.0,
+          "risk_at_80": 0.3454416666666667
+        }
+      }
+    },
+    "3": {
+      "predictors": {
+        "model1": {
+          "accuracy": 0.4770333333333333,
+          "mean_confidence": 0.6504498858388268,
+          "ece": 0.1745650321308429,
+          "brier": 0.7175615241000944,
+          "error_auroc": 0.784181250477726,
+          "aurc": 0.3229758114964846
+        },
+        "model1_temperature_scaled": {
+          "accuracy": 0.4770333333333333,
+          "mean_confidence": 0.5959645484240003,
+          "ece": 0.12531160651392845,
+          "brier": 0.6984088561823342,
+          "error_auroc": 0.7828352724018495,
+          "aurc": 0.323785836012822
+        },
+        "model2": {
+          "accuracy": 0.4844466666666667,
+          "mean_confidence": 0.6593737376215417,
+          "ece": 0.17530360023777142,
+          "brier": 0.7050821164248936,
+          "error_auroc": 0.7935167060931774,
+          "aurc": 0.30862468583286234
+        },
+        "ensemble": {
+          "accuracy": 0.50184,
+          "mean_confidence": 0.6130737269237237,
+          "ece": 0.11319673396576241,
+          "brier": 0.6618448916897518,
+          "error_auroc": 0.7972355462996534,
+          "aurc": 0.2944980658278261
+        }
+      },
+      "forward": {
+        "stage1_only": {
+          "coverage": 0.5956533333333334,
+          "abstention_rate": 0.4043466666666667,
+          "selective_risk": 0.37043275946031556,
+          "escalation_rate": 0.0,
+          "models_per_image": 1.0,
+          "risk_at_80": 0.4486166666666667
+        },
+        "single_threshold": {
+          "coverage": 0.5996666666666666,
+          "abstention_rate": 0.4003333333333333,
+          "selective_risk": 0.3605465400331217,
+          "escalation_rate": 0.4043466666666667,
+          "models_per_image": 1.4043466666666666,
+          "risk_at_80": 0.4267583333333333
+        },
+        "window": {
+          "coverage": 0.5713133333333332,
+          "abstention_rate": 0.42868666666666666,
+          "selective_risk": 0.3346574740409404,
+          "escalation_rate": 0.30200666666666665,
+          "models_per_image": 1.3020066666666668,
+          "risk_at_80": 0.4343166666666667
+        },
+        "always_both": {
+          "coverage": 0.5741866666666666,
+          "abstention_rate": 0.4258133333333333,
+          "selective_risk": 0.32726536381601823,
+          "escalation_rate": 1.0,
+          "models_per_image": 2.0,
+          "risk_at_80": 0.42030833333333334
+        }
+      },
+      "reverse": {
+        "stage1_only": {
+          "coverage": 0.5874266666666668,
+          "abstention_rate": 0.41257333333333335,
+          "selective_risk": 0.3568003190017078,
+          "escalation_rate": 0.0,
+          "models_per_image": 1.0,
+          "risk_at_80": 0.43957499999999994
+        },
+        "single_threshold": {
+          "coverage": 0.5853933333333333,
+          "abstention_rate": 0.4146066666666667,
+          "selective_risk": 0.34773206235723486,
+          "escalation_rate": 0.41257333333333335,
+          "models_per_image": 1.4125733333333335,
+          "risk_at_80": 0.424425
+        },
+        "window": {
+          "coverage": 0.5725133333333333,
+          "abstention_rate": 0.4274866666666667,
+          "selective_risk": 0.3308263863250772,
+          "escalation_rate": 0.30188666666666664,
+          "models_per_image": 1.3018866666666669,
+          "risk_at_80": 0.42908333333333337
+        },
+        "always_both": {
+          "coverage": 0.5741866666666666,
+          "abstention_rate": 0.4258133333333333,
+          "selective_risk": 0.32726536381601823,
+          "escalation_rate": 1.0,
+          "models_per_image": 2.0,
+          "risk_at_80": 0.42030833333333334
+        }
+      }
+    },
+    "4": {
+      "predictors": {
+        "model1": {
+          "accuracy": 0.41074666666666665,
+          "mean_confidence": 0.6227023988386307,
+          "ece": 0.21289241891598104,
+          "brier": 0.8091976856808899,
+          "error_auroc": 0.7569277052818202,
+          "aurc": 0.4030672729772205
+        },
+        "model1_temperature_scaled": {
+          "accuracy": 0.41074666666666665,
+          "mean_confidence": 0.5655447617337743,
+          "ece": 0.1602121000623215,
+          "brier": 0.7843542379821737,
+          "error_auroc": 0.7559703151014369,
+          "aurc": 0.40369527958247586
+        },
+        "model2": {
+          "accuracy": 0.4175733333333333,
+          "mean_confidence": 0.6301000617356303,
+          "ece": 0.2130507482018131,
+          "brier": 0.7954496307760252,
+          "error_auroc": 0.7705492672567764,
+          "aurc": 0.3871117793919304
+        },
+        "ensemble": {
+          "accuracy": 0.43409333333333333,
+          "mean_confidence": 0.5815181318849596,
+          "ece": 0.14903894537971055,
+          "brier": 0.7496391742195186,
+          "error_auroc": 0.7703377866295968,
+          "aurc": 0.3739557142124481
+        }
+      },
+      "forward": {
+        "stage1_only": {
+          "coverage": 0.5593,
+          "abstention_rate": 0.4407,
+          "selective_risk": 0.4439428266809655,
+          "escalation_rate": 0.0,
+          "models_per_image": 1.0,
+          "risk_at_80": 0.5261333333333333
+        },
+        "single_threshold": {
+          "coverage": 0.56062,
+          "abstention_rate": 0.43938,
+          "selective_risk": 0.43469777401425586,
+          "escalation_rate": 0.4407,
+          "models_per_image": 1.4407,
+          "risk_at_80": 0.5045416666666667
+        },
+        "window": {
+          "coverage": 0.5288266666666667,
+          "abstention_rate": 0.47117333333333333,
+          "selective_risk": 0.40770206316749463,
+          "escalation_rate": 0.3177066666666667,
+          "models_per_image": 1.3177066666666666,
+          "risk_at_80": 0.5127666666666666
+        },
+        "always_both": {
+          "coverage": 0.5302066666666667,
+          "abstention_rate": 0.46979333333333334,
+          "selective_risk": 0.4003509366313288,
+          "escalation_rate": 1.0,
+          "models_per_image": 2.0,
+          "risk_at_80": 0.49898333333333333
+        }
+      },
+      "reverse": {
+        "stage1_only": {
+          "coverage": 0.5460666666666667,
+          "abstention_rate": 0.45393333333333336,
+          "selective_risk": 0.4264829886062863,
+          "escalation_rate": 0.0,
+          "models_per_image": 1.0,
+          "risk_at_80": 0.5166916666666667
+        },
+        "single_threshold": {
+          "coverage": 0.5440333333333334,
+          "abstention_rate": 0.4559666666666667,
+          "selective_risk": 0.4179891354447111,
+          "escalation_rate": 0.45393333333333336,
+          "models_per_image": 1.4539333333333333,
+          "risk_at_80": 0.501475
+        },
+        "window": {
+          "coverage": 0.5287266666666667,
+          "abstention_rate": 0.4712733333333334,
+          "selective_risk": 0.40203416066650827,
+          "escalation_rate": 0.31524,
+          "models_per_image": 1.31524,
+          "risk_at_80": 0.5082333333333333
+        },
+        "always_both": {
+          "coverage": 0.5302066666666667,
+          "abstention_rate": 0.46979333333333334,
+          "selective_risk": 0.4003509366313288,
+          "escalation_rate": 1.0,
+          "models_per_image": 2.0,
+          "risk_at_80": 0.49898333333333333
+        }
+      }
+    },
+    "5": {
+      "predictors": {
+        "model1": {
+          "accuracy": 0.31440666666666667,
+          "mean_confidence": 0.5864902975412571,
+          "ece": 0.2726494595646013,
+          "brier": 0.9395139433163793,
+          "error_auroc": 0.7271092705842936,
+          "aurc": 0.520542801315886
+        },
+        "model1_temperature_scaled": {
+          "accuracy": 0.31440666666666667,
+          "mean_confidence": 0.5260339473249901,
+          "ece": 0.21444844331692897,
+          "brier": 0.906008032166936,
+          "error_auroc": 0.726652106875362,
+          "aurc": 0.5209469956068818
+        },
+        "model2": {
+          "accuracy": 0.3250133333333333,
+          "mean_confidence": 0.5922694448608942,
+          "ece": 0.26737624745101246,
+          "brier": 0.9205910427972636,
+          "error_auroc": 0.7411989062475732,
+          "aurc": 0.5000036126264288
+        },
+        "ensemble": {
+          "accuracy": 0.33675333333333335,
+          "mean_confidence": 0.5399453344492808,
+          "ece": 0.20375780931561874,
+          "brier": 0.8732803986252156,
+          "error_auroc": 0.7417687859521499,
+          "aurc": 0.48900080332000356
+        }
+      },
+      "forward": {
+        "stage1_only": {
+          "coverage": 0.5097533333333334,
+          "abstention_rate": 0.49024666666666666,
+          "selective_risk": 0.5483937216880196,
+          "escalation_rate": 0.0,
+          "models_per_image": 1.0,
+          "risk_at_80": 0.637225
+        },
+        "single_threshold": {
+          "coverage": 0.50952,
+          "abstention_rate": 0.49047999999999997,
+          "selective_risk": 0.5373976719605115,
+          "escalation_rate": 0.49024666666666666,
+          "models_per_image": 1.4902466666666667,
+          "risk_at_80": 0.6151
+        },
+        "window": {
+          "coverage": 0.4717733333333333,
+          "abstention_rate": 0.5282266666666666,
+          "selective_risk": 0.5092891676729896,
+          "escalation_rate": 0.3354933333333333,
+          "models_per_image": 1.3354933333333332,
+          "risk_at_80": 0.6257666666666667
+        },
+        "always_both": {
+          "coverage": 0.4721066666666667,
+          "abstention_rate": 0.5278933333333333,
+          "selective_risk": 0.500292591408295,
+          "escalation_rate": 1.0,
+          "models_per_image": 2.0,
+          "risk_at_80": 0.6106750000000001
+        }
+      },
+      "reverse": {
+        "stage1_only": {
+          "coverage": 0.4950733333333333,
+          "abstention_rate": 0.5049266666666666,
+          "selective_risk": 0.5270476962124137,
+          "escalation_rate": 0.0,
+          "models_per_image": 1.0,
+          "risk_at_80": 0.6240916666666667
+        },
+        "single_threshold": {
+          "coverage": 0.4910933333333333,
+          "abstention_rate": 0.5089066666666666,
+          "selective_risk": 0.5188849305891216,
+          "escalation_rate": 0.5049266666666666,
+          "models_per_image": 1.5049266666666665,
+          "risk_at_80": 0.611825
+        },
+        "window": {
+          "coverage": 0.47185333333333335,
+          "abstention_rate": 0.5281466666666667,
+          "selective_risk": 0.5022221684243945,
+          "escalation_rate": 0.335,
+          "models_per_image": 1.335,
+          "risk_at_80": 0.6184833333333334
+        },
+        "always_both": {
+          "coverage": 0.4721066666666667,
+          "abstention_rate": 0.5278933333333333,
+          "selective_risk": 0.500292591408295,
+          "escalation_rate": 1.0,
+          "models_per_image": 2.0,
+          "risk_at_80": 0.6106750000000001
+        }
+      }
+    }
+  },
+  "extra": {
+    "1": {
+      "predictors": {
+        "model1": {
+          "accuracy": 0.6601,
+          "mean_confidence": 0.7467884043936277,
+          "ece": 0.08809416871219158,
+          "brier": 0.46950422179016793,
+          "error_auroc": 0.8487626556197321,
+          "aurc": 0.13002474603462597
+        },
+        "model1_temperature_scaled": {
+          "accuracy": 0.6601,
+          "mean_confidence": 0.7023901680469954,
+          "ece": 0.05318232482355668,
+          "brier": 0.46211710325765853,
+          "error_auroc": 0.846633049691272,
+          "aurc": 0.13106642106316352
+        },
+        "model2": {
+          "accuracy": 0.6634,
+          "mean_confidence": 0.7547024574873958,
+          "ece": 0.09242389083667416,
+          "brier": 0.46745893640377456,
+          "error_auroc": 0.848186070511932,
+          "aurc": 0.12706997714641505
+        },
+        "ensemble": {
+          "accuracy": 0.685675,
+          "mean_confidence": 0.7191657068618038,
+          "ece": 0.03972369914857938,
+          "brier": 0.42963122596911885,
+          "error_auroc": 0.8536303986658303,
+          "aurc": 0.11283807563558104
+        }
+      },
+      "forward": {
+        "stage1_only": {
+          "coverage": 0.722675,
+          "abstention_rate": 0.277325,
+          "selective_risk": 0.20382047121640512,
+          "escalation_rate": 0.0,
+          "models_per_image": 1.0,
+          "risk_at_80": 0.2395
+        },
+        "single_threshold": {
+          "coverage": 0.727675,
+          "abstention_rate": 0.27232500000000004,
+          "selective_risk": 0.19671145998742368,
+          "escalation_rate": 0.277325,
+          "models_per_image": 1.277325,
+          "risk_at_80": 0.22543749999999999
+        },
+        "window": {
+          "coverage": 0.71055,
+          "abstention_rate": 0.28945,
+          "selective_risk": 0.17613789968586885,
+          "escalation_rate": 0.25035,
+          "models_per_image": 1.25035,
+          "risk_at_80": 0.2228125
+        },
+        "always_both": {
+          "coverage": 0.7131,
+          "abstention_rate": 0.28690000000000004,
+          "selective_risk": 0.17072996613152217,
+          "escalation_rate": 1.0,
+          "models_per_image": 2.0,
+          "risk_at_80": 0.21331250000000002
+        }
+      },
+      "reverse": {
+        "stage1_only": {
+          "coverage": 0.714825,
+          "abstention_rate": 0.285175,
+          "selective_risk": 0.19471805629788688,
+          "escalation_rate": 0.0,
+          "models_per_image": 1.0,
+          "risk_at_80": 0.23684375000000002
+        },
+        "single_threshold": {
+          "coverage": 0.715325,
+          "abstention_rate": 0.284675,
+          "selective_risk": 0.18699019295480415,
+          "escalation_rate": 0.285175,
+          "models_per_image": 1.285175,
+          "risk_at_80": 0.222625
+        },
+        "window": {
+          "coverage": 0.711325,
+          "abstention_rate": 0.288675,
+          "selective_risk": 0.17482219550970315,
+          "escalation_rate": 0.247675,
+          "models_per_image": 1.247675,
+          "risk_at_80": 0.22178125
+        },
+        "always_both": {
+          "coverage": 0.7131,
+          "abstention_rate": 0.28690000000000004,
+          "selective_risk": 0.17072996613152217,
+          "escalation_rate": 1.0,
+          "models_per_image": 2.0,
+          "risk_at_80": 0.21331250000000002
+        }
+      }
+    },
+    "2": {
+      "predictors": {
+        "model1": {
+          "accuracy": 0.5427500000000001,
+          "mean_confidence": 0.6723577748468723,
+          "ece": 0.13065829936533127,
+          "brier": 0.6228555076556139,
+          "error_auroc": 0.8156623329502157,
+          "aurc": 0.2302208547613403
+        },
+        "model1_temperature_scaled": {
+          "accuracy": 0.5427500000000001,
+          "mean_confidence": 0.619708729561719,
+          "ece": 0.0860347772092882,
+          "brier": 0.608875343233815,
+          "error_auroc": 0.8140675516391402,
+          "aurc": 0.23127714214290945
+        },
+        "model2": {
+          "accuracy": 0.54225,
+          "mean_confidence": 0.6815256216734793,
+          "ece": 0.1397844585115396,
+          "brier": 0.6228649076149412,
+          "error_auroc": 0.8221305675696653,
+          "aurc": 0.2233833763091602
+        },
+        "ensemble": {
+          "accuracy": 0.5673250000000001,
+          "mean_confidence": 0.636900556938724,
+          "ece": 0.07242734721101307,
+          "brier": 0.5754871581247354,
+          "error_auroc": 0.826062952986071,
+          "aurc": 0.2041476133524106
+        }
+      },
+      "forward": {
+        "stage1_only": {
+          "coverage": 0.624475,
+          "abstention_rate": 0.375525,
+          "selective_risk": 0.2918719654519243,
+          "escalation_rate": 0.0,
+          "models_per_image": 1.0,
+          "risk_at_80": 0.37171875
+        },
+        "single_threshold": {
+          "coverage": 0.62625,
+          "abstention_rate": 0.37375,
+          "selective_risk": 0.2816490692071636,
+          "escalation_rate": 0.375525,
+          "models_per_image": 1.3755249999999999,
+          "risk_at_80": 0.34915625
+        },
+        "window": {
+          "coverage": 0.60155,
+          "abstention_rate": 0.39844999999999997,
+          "selective_risk": 0.2556807862387272,
+          "escalation_rate": 0.29347500000000004,
+          "models_per_image": 1.293475,
+          "risk_at_80": 0.35750000000000004
+        },
+        "always_both": {
+          "coverage": 0.6044499999999999,
+          "abstention_rate": 0.39555,
+          "selective_risk": 0.24651080181161555,
+          "escalation_rate": 1.0,
+          "models_per_image": 2.0,
+          "risk_at_80": 0.34299999999999997
+        }
+      },
+      "reverse": {
+        "stage1_only": {
+          "coverage": 0.616175,
+          "abstention_rate": 0.38382499999999997,
+          "selective_risk": 0.2842174980022517,
+          "escalation_rate": 0.0,
+          "models_per_image": 1.0,
+          "risk_at_80": 0.37003125000000003
+        },
+        "single_threshold": {
+          "coverage": 0.615875,
+          "abstention_rate": 0.38412500000000005,
+          "selective_risk": 0.27255735689918814,
+          "escalation_rate": 0.38382499999999997,
+          "models_per_image": 1.383825,
+          "risk_at_80": 0.3493125
+        },
+        "window": {
+          "coverage": 0.60275,
+          "abstention_rate": 0.39725,
+          "selective_risk": 0.25358099967786185,
+          "escalation_rate": 0.2926,
+          "models_per_image": 1.2926,
+          "risk_at_80": 0.35487500000000005
+        },
+        "always_both": {
+          "coverage": 0.6044499999999999,
+          "abstention_rate": 0.39555,
+          "selective_risk": 0.24651080181161555,
+          "escalation_rate": 1.0,
+          "models_per_image": 2.0,
+          "risk_at_80": 0.34299999999999997
+        }
+      }
+    },
+    "3": {
+      "predictors": {
+        "model1": {
+          "accuracy": 0.516,
+          "mean_confidence": 0.6621555570265943,
+          "ece": 0.14748484468769665,
+          "brier": 0.6596925981060597,
+          "error_auroc": 0.8009521059054797,
+          "aurc": 0.2724167279968267
+        },
+        "model1_temperature_scaled": {
+          "accuracy": 0.516,
+          "mean_confidence": 0.6089138399458824,
+          "ece": 0.1005631806848928,
+          "brier": 0.643410261436702,
+          "error_auroc": 0.7992648190937207,
+          "aurc": 0.2734894454094303
+        },
+        "model2": {
+          "accuracy": 0.518475,
+          "mean_confidence": 0.6730215721428621,
+          "ece": 0.15541758606161235,
+          "brier": 0.6552605599432302,
+          "error_auroc": 0.8109141215489512,
+          "aurc": 0.2600643657714994
+        },
+        "ensemble": {
+          "accuracy": 0.5392750000000001,
+          "mean_confidence": 0.6264845235843433,
+          "ece": 0.0900455066931525,
+          "brier": 0.6087918476214745,
+          "error_auroc": 0.814530296510826,
+          "aurc": 0.24402133355347788
+        }
+      },
+      "forward": {
+        "stage1_only": {
+          "coverage": 0.6119,
+          "abstention_rate": 0.3881,
+          "selective_risk": 0.32651652306895473,
+          "escalation_rate": 0.0,
+          "models_per_image": 1.0,
+          "risk_at_80": 0.40531249999999996
+        },
+        "single_threshold": {
+          "coverage": 0.615875,
+          "abstention_rate": 0.384125,
+          "selective_risk": 0.31794598607786145,
+          "escalation_rate": 0.3881,
+          "models_per_image": 1.3881000000000001,
+          "risk_at_80": 0.3839375
+        },
+        "window": {
+          "coverage": 0.5857,
+          "abstention_rate": 0.4143,
+          "selective_risk": 0.29069712134892034,
+          "escalation_rate": 0.294725,
+          "models_per_image": 1.294725,
+          "risk_at_80": 0.39159374999999996
+        },
+        "always_both": {
+          "coverage": 0.588275,
+          "abstention_rate": 0.411725,
+          "selective_risk": 0.28254038912763463,
+          "escalation_rate": 1.0,
+          "models_per_image": 2.0,
+          "risk_at_80": 0.37834375
+        }
+      },
+      "reverse": {
+        "stage1_only": {
+          "coverage": 0.60285,
+          "abstention_rate": 0.39715,
+          "selective_risk": 0.31370855965858435,
+          "escalation_rate": 0.0,
+          "models_per_image": 1.0,
+          "risk_at_80": 0.40031249999999996
+        },
+        "single_threshold": {
+          "coverage": 0.6027750000000001,
+          "abstention_rate": 0.397225,
+          "selective_risk": 0.30629529527232974,
+          "escalation_rate": 0.39715,
+          "models_per_image": 1.3971500000000001,
+          "risk_at_80": 0.38321875
+        },
+        "window": {
+          "coverage": 0.5892999999999999,
+          "abstention_rate": 0.4107,
+          "selective_risk": 0.2873714519076001,
+          "escalation_rate": 0.2924,
+          "models_per_image": 1.2924,
+          "risk_at_80": 0.38896875
+        },
+        "always_both": {
+          "coverage": 0.588275,
+          "abstention_rate": 0.411725,
+          "selective_risk": 0.28254038912763463,
+          "escalation_rate": 1.0,
+          "models_per_image": 2.0,
+          "risk_at_80": 0.37834375
+        }
+      }
+    },
+    "4": {
+      "predictors": {
+        "model1": {
+          "accuracy": 0.460425,
+          "mean_confidence": 0.634504321545343,
+          "ece": 0.17523632167010444,
+          "brier": 0.7365284005243704,
+          "error_auroc": 0.7733365212514449,
+          "aurc": 0.34928544738002554
+        },
+        "model1_temperature_scaled": {
+          "accuracy": 0.460425,
+          "mean_confidence": 0.578394122603651,
+          "ece": 0.12874817073767636,
+          "brier": 0.7167574268535185,
+          "error_auroc": 0.771654725692961,
+          "aurc": 0.3503302651520847
+        },
+        "model2": {
+          "accuracy": 0.46365,
+          "mean_confidence": 0.644365065570946,
+          "ece": 0.18183180594973058,
+          "brier": 0.7295583218963702,
+          "error_auroc": 0.7911303670697538,
+          "aurc": 0.33297677416649335
+        },
+        "ensemble": {
+          "accuracy": 0.48295,
+          "mean_confidence": 0.5979551525413751,
+          "ece": 0.12044940076147319,
+          "brier": 0.6837104367264714,
+          "error_auroc": 0.7919973823860059,
+          "aurc": 0.3196407770216084
+        }
+      },
+      "forward": {
+        "stage1_only": {
+          "coverage": 0.5743,
+          "abstention_rate": 0.42569999999999997,
+          "selective_risk": 0.38874013831048504,
+          "escalation_rate": 0.0,
+          "models_per_image": 1.0,
+          "risk_at_80": 0.47015625000000005
+        },
+        "single_threshold": {
+          "coverage": 0.57725,
+          "abstention_rate": 0.42274999999999996,
+          "selective_risk": 0.37934512762960476,
+          "escalation_rate": 0.4257,
+          "models_per_image": 1.4257,
+          "risk_at_80": 0.4490625
+        },
+        "window": {
+          "coverage": 0.548025,
+          "abstention_rate": 0.45197499999999996,
+          "selective_risk": 0.3526759748640629,
+          "escalation_rate": 0.305175,
+          "models_per_image": 1.305175,
+          "risk_at_80": 0.45599999999999996
+        },
+        "always_both": {
+          "coverage": 0.553375,
+          "abstention_rate": 0.446625,
+          "selective_risk": 0.34297433149849366,
+          "escalation_rate": 1.0,
+          "models_per_image": 2.0,
+          "risk_at_80": 0.442875
+        }
+      },
+      "reverse": {
+        "stage1_only": {
+          "coverage": 0.56675,
+          "abstention_rate": 0.43325,
+          "selective_risk": 0.37315433428632117,
+          "escalation_rate": 0.0,
+          "models_per_image": 1.0,
+          "risk_at_80": 0.46362499999999995
+        },
+        "single_threshold": {
+          "coverage": 0.56535,
+          "abstention_rate": 0.43465,
+          "selective_risk": 0.365146362457437,
+          "escalation_rate": 0.43325,
+          "models_per_image": 1.4332500000000001,
+          "risk_at_80": 0.44762499999999994
+        },
+        "window": {
+          "coverage": 0.5512,
+          "abstention_rate": 0.4488,
+          "selective_risk": 0.34466967069034743,
+          "escalation_rate": 0.30720000000000003,
+          "models_per_image": 1.3072,
+          "risk_at_80": 0.4515
+        },
+        "always_both": {
+          "coverage": 0.553375,
+          "abstention_rate": 0.446625,
+          "selective_risk": 0.34297433149849366,
+          "escalation_rate": 1.0,
+          "models_per_image": 2.0,
+          "risk_at_80": 0.442875
+        }
+      }
+    },
+    "5": {
+      "predictors": {
+        "model1": {
+          "accuracy": 0.34545000000000003,
+          "mean_confidence": 0.5781181808806635,
+          "ece": 0.23351472112912366,
+          "brier": 0.8828884840574407,
+          "error_auroc": 0.7359012540086235,
+          "aurc": 0.48441265664401223
+        },
+        "model1_temperature_scaled": {
+          "accuracy": 0.34545000000000003,
+          "mean_confidence": 0.5186684098893506,
+          "ece": 0.17917915996458864,
+          "brier": 0.8543585919170348,
+          "error_auroc": 0.7349326913974877,
+          "aurc": 0.48509953432662456
+        },
+        "model2": {
+          "accuracy": 0.34950000000000003,
+          "mean_confidence": 0.5895411066834627,
+          "ece": 0.2402263098419044,
+          "brier": 0.8770688309859982,
+          "error_auroc": 0.7563046114069341,
+          "aurc": 0.46625300688158305
+        },
+        "ensemble": {
+          "accuracy": 0.367575,
+          "mean_confidence": 0.5378609064953837,
+          "ece": 0.1708060617398968,
+          "brier": 0.8265954604098638,
+          "error_auroc": 0.7502689254330941,
+          "aurc": 0.4534797531058381
+        }
+      },
+      "forward": {
+        "stage1_only": {
+          "coverage": 0.49760000000000004,
+          "abstention_rate": 0.5024,
+          "selective_risk": 0.5069422153551596,
+          "escalation_rate": 0.0,
+          "models_per_image": 1.0,
+          "risk_at_80": 0.603
+        },
+        "single_threshold": {
+          "coverage": 0.49650000000000005,
+          "abstention_rate": 0.5035000000000001,
+          "selective_risk": 0.4937904982201258,
+          "escalation_rate": 0.5024,
+          "models_per_image": 1.5024,
+          "risk_at_80": 0.58003125
+        },
+        "window": {
+          "coverage": 0.4644,
+          "abstention_rate": 0.5356000000000001,
+          "selective_risk": 0.4665964215138727,
+          "escalation_rate": 0.315,
+          "models_per_image": 1.315,
+          "risk_at_80": 0.59203125
+        },
+        "always_both": {
+          "coverage": 0.46835,
+          "abstention_rate": 0.53165,
+          "selective_risk": 0.4592855173031556,
+          "escalation_rate": 1.0,
+          "models_per_image": 2.0,
+          "risk_at_80": 0.5754375
+        }
+      },
+      "reverse": {
+        "stage1_only": {
+          "coverage": 0.4908,
+          "abstention_rate": 0.5092,
+          "selective_risk": 0.48825365670824256,
+          "escalation_rate": 0.0,
+          "models_per_image": 1.0,
+          "risk_at_80": 0.59328125
+        },
+        "single_threshold": {
+          "coverage": 0.4878,
+          "abstention_rate": 0.5122,
+          "selective_risk": 0.4778744625009197,
+          "escalation_rate": 0.5092,
+          "models_per_image": 1.5092,
+          "risk_at_80": 0.5778125
+        },
+        "window": {
+          "coverage": 0.469375,
+          "abstention_rate": 0.530625,
+          "selective_risk": 0.4612156012008899,
+          "escalation_rate": 0.325775,
+          "models_per_image": 1.325775,
+          "risk_at_80": 0.5856875
+        },
+        "always_both": {
+          "coverage": 0.46835,
+          "abstention_rate": 0.53165,
+          "selective_risk": 0.4592855173031556,
+          "escalation_rate": 1.0,
+          "models_per_image": 2.0,
+          "risk_at_80": 0.5754375
+        }
+      }
+    }
+  }
+}

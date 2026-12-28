@@ -10,7 +10,7 @@
 
 This is a **replication-and-extension empirical study**. It does **not** claim that window-based cascades, single-threshold gating or abstention are new algorithms. The contribution is a careful, reproducible evaluation of how these decision rules behave under corruption shift.
 
-- **Work being replicated:** Xia & Bouganis, *Window-Based Early-Exit Cascades for Uncertainty Estimation* (ICCV 2023): window-based gating in a cascade of ensemble members (§6). The entry in `literature_review.md` is still to be written.
+- **Work being replicated:** Xia & Bouganis, *Window-Based Early-Exit Cascades for Uncertainty Estimation* (ICCV 2023): window-based gating in a cascade of ensemble members (§6). See `literature_review.md` §2.
 - **Framework:** PyTorch / torchvision ✅ Confirmed.
 
 ## 1. Datasets ✅ Confirmed
